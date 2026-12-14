@@ -156,7 +156,7 @@ const BOOKRUN_HTML = `
 <div id="br-app">
     <div id="br-loading-recs" class="loader">
         <div class="spinner"></div>
-        <p>Fetching your Goodreads list & ranking with AI...</p>
+        <p>Checking the SFPL shelves for your library picks, Geoff. This could take a minute or two.</p>
     </div>
 
     <div id="br-recs-section" style="display:none;">
