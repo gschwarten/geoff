@@ -156,7 +156,7 @@ const BOOKRUN_HTML = `
 <div id="br-app">
     <div id="br-loading-recs" class="loader">
         <div class="spinner"></div>
-        <p>Checking the SFPL shelves for your library picks, Geoff. This could take a minute or two.</p>
+        <p>Pulling your reading list and picking the best ones, Geoff. This could take a minute or two.</p>
     </div>
 
     <div id="br-recs-section" style="display:none;">
@@ -180,7 +180,7 @@ const BOOKRUN_HTML = `
 
     <div id="br-loading-library" style="display:none;" class="loader">
         <div class="spinner"></div>
-        <p id="br-library-progress">Checking availability... (0 / 0)</p>
+        <p id="br-library-progress">Checking the SFPL shelves for your library picks, Geoff.</p>
     </div>
 
     <div id="br-results-section" style="display:none;"></div>
@@ -368,7 +368,7 @@ const BookRun: React.FC = () => {
       const hint = el('br-scroll-hint');
       if (hint) {
         if (brVisibleCount < brBooks.length) {
-          hint.textContent = 'Showing ' + brVisibleCount + ' of ' + brBooks.length + ' — scroll for more';
+          hint.textContent = 'Showing ' + brVisibleCount + ' of ' + brBooks.length + '. Scroll for more.';
           hint.style.display = '';
         } else {
           hint.style.display = 'none';
@@ -456,7 +456,7 @@ const BookRun: React.FC = () => {
       const results: any[] = [];
       for (let i = 0; i < active.length; i++) {
         const prog = el('br-library-progress');
-        if (prog) prog.textContent = 'Checking ' + (i + 1) + ' of ' + active.length + ': ' + active[i].title.substring(0, 30) + '...';
+        if (prog) prog.textContent = 'Checking the SFPL shelves: ' + (i + 1) + ' of ' + active.length + ', ' + active[i].title.substring(0, 30) + '...';
         try {
           const resp = await fetch(API + '/api/check-book', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
