@@ -151,7 +151,7 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects }) => {
         <KnifeScroll />
         <div className="text-center mb-6">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">0→1 Builder &amp; Operator</h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto mt-4">First marketing hire at IDEO U, grew it to 100K+ customers. Launched Akido's addiction treatment line from zero.</p>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto mt-4">Expert player-coach to build growth engines from scratch.</p>
         </div>
 
         <Collapsible open={isOpen} onOpenChange={setIsOpen} className="mb-8 space-y-2">
