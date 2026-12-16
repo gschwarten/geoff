@@ -45,20 +45,20 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects }) => {
   const projects: Project[] = [{
     title: 'Launching a Substance Use Disorder Help Line',
     description: 'Built the digital patient acquisition engine from scratch for a fentanyl-focused treatment line within a regulated healthcare environment.\n\nVibe-coded the site, launched Google and Meta campaigns, and used intake and call data to track the full funnel, pinpoint drop-off, and prioritize fixes.\n\nContinually reduced cost per call while increasing volume, proving the model could sustainably acquire patients.',
-    tags: ['Healthcare', 'Performance Marketing', 'Compliance', 'Google Ads', 'Conversion Rate Optimization', 'UX', 'Analytics', 'Growth Strategy', 'Funnel Analysis', 'Product Growth', 'Vibe Coding'],
+    tags: ['0→1', 'Healthcare', 'Performance Marketing', 'Compliance', 'Google Ads', 'Conversion Rate Optimization', 'UX', 'Analytics', 'Growth Strategy', 'Funnel Analysis', 'Product Growth', 'Vibe Coding'],
     imageUrl: akidoRecovery,
     link: 'https://akidorecovery.com',
     isGif: false
   }, {
     title: 'Scaling a Learning Business from Scratch',
     description: 'As the first marketing hire, I helped IDEO U grow from an idea into a thriving learning business with over 100K+ customers. I built and optimized growth channels—paid search, paid social, SEO, lifecycle marketing, and CRO—while leading a team to scale efforts. Experimentation and data-driven insights were key to identifying and unlocking the repeatable growth formula.',
-    tags: ['Growth Strategy', 'Performance Marketing', 'SEO', 'Conversion Rate Optimization', 'Lifecycle Marketing', 'Demand Generation', 'E-commerce Growth/Product Management', 'Product Growth'],
+    tags: ['0→1', 'Growth Strategy', 'Performance Marketing', 'SEO', 'Conversion Rate Optimization', 'Lifecycle Marketing', 'Demand Generation', 'E-commerce Growth/Product Management', 'Product Growth'],
     imageUrl: '/lovable-uploads/IDEO_U.jpg',
     link: 'https://www.ideou.com/'
   }, {
     title: 'Ecommerce: Reinventing a Social Enterprise',
     description: 'As the first marketing hire for a fast-growing for-profit social enterprise, I built a team and led marketing initiatives, including a corporate rebranding, e-commerce website launch, email lifecycle marketing, paid search, SEO, social media, content marketing, partnerships, and PR. Grew business unit customer base 10x to over 200k customers in two years, attracting Series A investment.',
-    tags: ['Marketing Strategy', 'Branding', 'Paid Search', 'Lifecycle Marketing', 'SEO', 'PR', 'Event Marketing', 'Partnerships', 'E-commerce Growth/Product Management', 'Product Growth'],
+    tags: ['0→1', 'Marketing Strategy', 'Branding', 'Paid Search', 'Lifecycle Marketing', 'SEO', 'PR', 'Event Marketing', 'Partnerships', 'E-commerce Growth/Product Management', 'Product Growth'],
     imageUrl: '/lovable-uploads/better-world-books-screeshot2.jpg',
     link: 'http://www.betterworldbooks.com'
 }, wonderschoolProject, {
@@ -71,7 +71,7 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects }) => {
   }, {
     title: 'Customer Acquisition for In-Person + Mobile Personal Training',
     description: 'Led customer acquisition and growth efforts for a two-sided marketplace that made personal training more affordable and accessible by combining in-person sessions with app-assigned workouts. Helped 5x the customer base through new channel expansion, paid search, event marketing, and strategic partnerships.',
-    tags: ['Customer Acquisition', 'Growth Marketing', 'Two-Sided Marketplace', 'Paid Search', 'Event Marketing', 'Partnerships', 'Health', 'Fitness Tech', 'Product Growth'],
+    tags: ['0→1', 'Customer Acquisition', 'Growth Marketing', 'Two-Sided Marketplace', 'Paid Search', 'Event Marketing', 'Partnerships', 'Health', 'Fitness Tech', 'Product Growth'],
     imageUrl: '/lovable-uploads/gain-trainer.jpg',
     link: '#'
   }, {
@@ -116,7 +116,8 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects }) => {
     orderedProjects.forEach(project => {
       project.tags.forEach(tag => tags.add(tag));
     });
-    setAllTags(Array.from(tags).sort());
+    const sorted = Array.from(tags).sort();
+    setAllTags(sorted.includes('0→1') ? ['0→1', ...sorted.filter(tag => tag !== '0→1')] : sorted);
   }, []);
 
   useEffect(() => {
@@ -149,8 +150,8 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects }) => {
       <div className="section-container">
         <KnifeScroll />
         <div className="text-center mb-6">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Work Examples</h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto mt-4">A selection of projects that showcase unique challenges and highlight different aspects of my skill set.</p>
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">0→1 Builder &amp; Operator</h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto mt-4">First marketing hire at IDEO U, grew it to 100K+ customers. Launched Akido's addiction treatment line from zero.</p>
         </div>
 
         <Collapsible open={isOpen} onOpenChange={setIsOpen} className="mb-8 space-y-2">
