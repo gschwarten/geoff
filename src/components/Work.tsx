@@ -47,8 +47,8 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, showCaseS
 
   const akidoCaseStudy: Project = {
     title: 'Building an Addiction Treatment Growth Engine from Zero',
-    description: 'Akido Labs. Launching a presence and building the growth engine for a Medi-Cal addiction treatment service in Southern California.\n\nPaid search, Meta, print, and landing pages built in-house with AI.',
-    tags: ['0→1', 'Healthcare', 'Performance Marketing', 'Google Ads', 'Vibe Coding'],
+    description: 'Akido Labs. Launching a presence and building the growth engine for a Medi-Cal addiction treatment service in Southern California.\n\nPaid search, Meta, print, and landing pages built in-house.',
+    tags: ['0→1', 'Healthcare', 'Performance Marketing', 'Google Ads'],
     imageUrl: akidoCaseStudyImage.url,
     link: '/work/akido',
     isGif: false

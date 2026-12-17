@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
-import feedAd from '@/assets/ai-work/ig-feed-suboxone.png.asset.json';
+import feedAd from '@/assets/ai-work/fb-feed-fentanyl.png.asset.json';
+import avatar from '@/assets/ai-work/akido-avatar.png.asset.json';
 import reelSunset from '@/assets/ai-work/reel-suboxone-scary-sunset.mp4.asset.json';
 import reelSunsetPoster from '@/assets/ai-work/reel-suboxone-scary-sunset-poster.jpg.asset.json';
 import reelSkyline from '@/assets/ai-work/reel-suboxone-scary.mp4.asset.json';
@@ -8,7 +9,7 @@ import reelSkylinePoster from '@/assets/ai-work/reel-suboxone-scary-poster.jpg.a
 
 export const META_FEED_AD = {
   src: feedAd.url,
-  alt: 'Instagram feed ad from Akido Labs: Suboxone sound scary? Call now.',
+  alt: 'Facebook feed ad from Akido Labs: Ready to quit fentanyl? Call now.',
   naturalSize: true,
 };
 
@@ -23,6 +24,7 @@ const CAPTION = 'mt-2 text-center text-xs font-medium text-[#040949]/70';
 /** A vertical video ad in a plain phone frame. Plays only while it is on screen. */
 const ReelVideo = ({ src, poster, label }: { src: string; poster: string; label: string }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
   const [muted, setMuted] = useState(true);
 
   useEffect(() => {
@@ -39,7 +41,16 @@ const ReelVideo = ({ src, poster, label }: { src: string; poster: string; label:
       { threshold: 0.5 },
     );
     observer.observe(video);
-    return () => observer.disconnect();
+    const showProgress = () => {
+      if (progressRef.current && video.duration) {
+        progressRef.current.style.width = `${(video.currentTime / video.duration) * 100}%`;
+      }
+    };
+    video.addEventListener('timeupdate', showProgress);
+    return () => {
+      observer.disconnect();
+      video.removeEventListener('timeupdate', showProgress);
+    };
   }, []);
 
   useEffect(() => {
@@ -60,6 +71,24 @@ const ReelVideo = ({ src, poster, label }: { src: string; poster: string; label:
           preload="metadata"
           className="w-full h-full rounded-[22px] object-cover"
         />
+        {/* Sponsored story header and call to action, as the ad showed on Instagram. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-1.5 overflow-hidden rounded-[22px]">
+          <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/55 to-transparent px-2.5 pt-2.5 pb-8">
+            <span className="block h-0.5 overflow-hidden rounded-full bg-white/40">
+              <span ref={progressRef} className="block h-full w-0 bg-white" />
+            </span>
+            <div className="mt-2.5 flex items-center gap-2">
+              <img src={avatar.url} alt="" className="h-7 w-7 shrink-0 rounded-full bg-white ring-1 ring-white" />
+              <div className="leading-tight text-white">
+                <p className="text-xs font-semibold">Akido Labs</p>
+                <p className="text-[10px] opacity-80">Sponsored</p>
+              </div>
+            </div>
+          </div>
+          <span className="absolute bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0b0d1a] shadow-sm">
+            Contact us
+          </span>
+        </div>
         <button
           type="button"
           onClick={() => setMuted((value) => !value)}
@@ -74,7 +103,7 @@ const ReelVideo = ({ src, poster, label }: { src: string; poster: string; label:
   );
 };
 
-/** The Akido Recovery ads as they appeared on Meta: one feed ad and two Reels. */
+/** The Akido Recovery ads as they appeared on Meta: one Facebook feed ad and two Instagram Reels. */
 const MetaAdPlacements = ({ onOpenImage }: { onOpenImage: (image: { src: string; alt: string; naturalSize?: boolean }) => void }) => {
   const rowRef = useRef<HTMLDivElement>(null);
   const [showLeftHint, setShowLeftHint] = useState(false);
@@ -122,11 +151,11 @@ const MetaAdPlacements = ({ onOpenImage }: { onOpenImage: (image: { src: string;
               type="button"
               onClick={() => onOpenImage(META_FEED_AD)}
               aria-label={`View full-size: ${META_FEED_AD.alt}`}
-              className="block cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#040949]"
+              className={`block ${MEDIA_HEIGHT} overflow-hidden rounded-xl bg-white pb-3 shadow-sm cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#040949]`}
             >
-              <img src={META_FEED_AD.src} alt={META_FEED_AD.alt} loading="lazy" className={`${MEDIA_HEIGHT} w-auto max-w-none object-contain`} />
+              <img src={META_FEED_AD.src} alt={META_FEED_AD.alt} loading="lazy" className="h-full w-auto max-w-none object-contain" />
             </button>
-            <figcaption className={CAPTION}>Instagram feed</figcaption>
+            <figcaption className={CAPTION}>Facebook feed</figcaption>
           </figure>
           {reels.map((reel) => (
             <ReelVideo key={reel.src} {...reel} />

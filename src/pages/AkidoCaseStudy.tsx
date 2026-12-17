@@ -11,7 +11,7 @@ import mediCal from '@/assets/ai-work/medi-cal.png.asset.json';
 
 const PAGE_TITLE = 'Akido Labs case study | Geoff Schwarten';
 const PAGE_DESCRIPTION =
-  'Building an addiction treatment growth engine from zero: paid search, Meta, print, and landing pages built with AI.';
+  'Building an addiction treatment growth engine from zero: paid search, Meta, print, and landing pages.';
 const CALENDLY_URL = 'https://calendly.com/geoff-schwarten/30min';
 
 interface CaseImage {
@@ -28,14 +28,12 @@ interface CaseImage {
 interface CaseCard {
   title: string;
   body: string;
-  ai: string;
   images: CaseImage[];
 }
 
 const featured: CaseCard = {
   title: 'Paid search and landing pages',
   body: 'Google Ads across every high-intent search, from Suboxone and fentanyl treatment to detox and brand-name medications, each search intent with its own landing page. Expanded from LA County into Kern County and the Inland Empire, with Spanish-language pages.',
-  ai: 'Research and landing page variants from a custom Claude Code skill. Campaigns built through the Google Ads API with bulk files generated in Claude. Every page reviewed against a health copy rubric encoded as an AI skill.',
   images: [{ src: recovery.url, alt: 'Akido Recovery addiction treatment landing page' }],
 };
 
@@ -43,14 +41,12 @@ const featured: CaseCard = {
 const metaCard: CaseCard = {
   title: 'Testing into Message Angle and Format Fit',
   body: 'Static and video ads on Facebook and Instagram, testing angles head to head: medication fear ("Suboxone sound scary?") vs. readiness to quit fentanyl, each with a matching landing page.',
-  ai: 'Angles, scripts, and copy drafted and pressure-tested with AI; video ads produced with AI tools; pages built in Lovable.',
   images: [],
 };
 
 const fieldCardCase: CaseCard = {
   title: 'Utilizing Health Workers and NPs in the Field',
   body: 'Cards handed out by community health workers and nurse practitioners in LA and Bakersfield, each region with its own phone line and QR code so every call traces back to where the card was handed out.',
-  ai: 'Print-ready files designed and generated in code with Claude.',
   images: [{ src: fieldCard.url, alt: 'Akido Recovery LA field card with phone line and QR code', fit: 'contain', background: '#e7daf8' }],
 };
 
@@ -58,13 +54,11 @@ const playbookCards: CaseCard[] = [
   {
     title: 'Akido Medical: Brooklyn clinic launch',
     body: 'Fast launch for a primary care clinic in Williamsburg plus telehealth across New York State, from clinician interviews to positioning to a live site and search campaigns.',
-    ai: 'Site built in Lovable; keywords and ad copy generated in Claude Code.',
     images: [{ src: brooklyn.url, alt: 'Akido Medical Brooklyn primary care clinic landing page' }],
   },
   {
     title: 'Akido Care: Medi-Cal prototype',
     body: "Lead-capture pages to test which Medi-Cal populations respond before building a full intake process. A 30-second qualify form instead of a phone call, so tests don't depend on call center capacity.",
-    ai: 'Variants generated and launched in parallel, so testing a new audience costs little.',
     images: [{ src: mediCal.url, alt: 'Akido Care Medi-Cal lead-capture prototype' }],
   },
 ];
@@ -73,7 +67,6 @@ interface FunnelStep {
   label: string;
   title: string;
   copy: string;
-  ai?: string;
   visual: 'searches' | 'ads' | 'landing' | 'card' | 'outcomes';
 }
 
@@ -91,28 +84,24 @@ const funnelSteps: FunnelStep[] = [
     label: 'Search',
     title: "People search when they're ready",
     copy: 'Google Ads across every high-intent search, each intent with its own ad group and landing page. Expanded from LA County into Kern County and the Inland Empire, with Spanish-language pages.',
-    ai: 'Campaigns built through the Google Ads API with bulk files generated in Claude.',
     visual: 'searches',
   },
   {
     label: 'Ad',
     title: 'The ad meets them where they are',
     copy: 'Static and video ads on Facebook and Instagram, testing medication fear vs. readiness to quit fentanyl.',
-    ai: 'Angles, scripts, and copy drafted and pressure-tested with AI.',
     visual: 'ads',
   },
   {
     label: 'Landing page',
     title: 'One page per intent, built to call',
     copy: 'Every page leads with the phone number and a same-day promise, written for someone deciding in the next five minutes.',
-    ai: 'Research and page variants from a custom Claude Code skill; every page reviewed against a health copy rubric encoded as an AI skill.',
     visual: 'landing',
   },
   {
     label: 'Call',
     title: 'Every call traces back to its source',
     copy: 'Separate phone lines per channel and region, including field cards handed out by community health workers and nurse practitioners in LA and Bakersfield, so every call ties to the search, ad, or card that drove it.',
-    ai: 'Print-ready card files designed and generated in code with Claude.',
     visual: 'card',
   },
   {
@@ -126,7 +115,7 @@ const funnelSteps: FunnelStep[] = [
 const outcomes = [
   'Hundreds of high-LTV Medi-Cal patients at our CAC target',
   '3 service lines launched on the same playbook',
-  'Paid search, Meta, print, and landing pages built in-house with AI',
+  'Paid search, Meta, print, and landing pages built in-house',
 ];
 
 const fitClasses: Record<NonNullable<CaseImage['fit']>, string> = {
@@ -204,18 +193,7 @@ const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel
     <>
       <h3 className="text-xl font-bold tracking-tight mb-2">{card.title}</h3>
       <p className="text-gray-600 leading-relaxed">{card.body}</p>
-      <p className="text-sm text-gray-500 leading-relaxed mt-3">
-        <span className="mr-2 text-[11px] font-semibold uppercase tracking-wider text-[#040949]/70">Built with AI</span>
-        {card.ai}
-      </p>
     </>
-  );
-
-  const renderAiLine = (text: string) => (
-    <p className="text-sm text-gray-500 leading-relaxed">
-      <span className="mr-2 text-[11px] font-semibold uppercase tracking-wider text-[#040949]/70">Built with AI</span>
-      {text}
-    </p>
   );
 
   const renderStepVisual = (step: FunnelStep) => {
@@ -304,7 +282,6 @@ const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel
                 <p className="text-gray-600 leading-relaxed">{step.copy}</p>
               </div>
               {renderStepVisual(step)}
-              {step.ai && <div className="px-5 md:px-6 py-4">{renderAiLine(step.ai)}</div>}
             </article>
           </li>
         ))}
@@ -359,13 +336,7 @@ const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel
           </article>
           <article className="bg-white rounded-xl overflow-hidden mb-6">
             <MetaAdPlacements onOpenImage={setSelectedImage} />
-            <div className="p-5 md:p-8 grid md:grid-cols-[3fr_2fr] gap-x-10 gap-y-3 items-start">
-              <div>
-                <h3 className="text-xl font-bold tracking-tight mb-2">{metaCard.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{metaCard.body}</p>
-              </div>
-              <div className="md:pt-9">{renderAiLine(metaCard.ai)}</div>
-            </div>
+            <div className="p-5 md:px-8 md:py-6 max-w-3xl">{renderText(metaCard)}</div>
           </article>
           <article className="bg-white rounded-xl overflow-hidden grid md:grid-cols-2">
             {renderImages(fieldCardCase.images, 'aspect-[728/428]')}

@@ -161,13 +161,13 @@ export default defineConfig(({ mode }) => ({
       {
         path: "/work/akido",
         title: "Akido Labs case study | Geoff Schwarten",
-        description: "Building an addiction treatment growth engine from zero: paid search, Meta, print, and landing pages built with AI.",
+        description: "Building an addiction treatment growth engine from zero: paid search, Meta, print, and landing pages.",
         url: "https://geoff.lovable.app/work/akido",
       },
       {
         path: "/work/akido-funnel",
         title: "Akido Labs case study | Geoff Schwarten",
-        description: "Building an addiction treatment growth engine from zero: paid search, Meta, print, and landing pages built with AI.",
+        description: "Building an addiction treatment growth engine from zero: paid search, Meta, print, and landing pages.",
         url: "https://geoff.lovable.app/work/akido-funnel",
         noIndex: true,
       },
