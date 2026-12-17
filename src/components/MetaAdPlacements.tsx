@@ -18,8 +18,9 @@ const reels = [
   { src: reelSkyline.url, poster: reelSkylinePoster.url, label: 'Instagram Reels video ad: Suboxone sound scary? Skyline background.' },
 ];
 
-const MEDIA_HEIGHT = 'h-[360px] lg:h-[400px]';
+const MEDIA_HEIGHT = 'h-[340px] md:h-[360px] lg:h-[400px]';
 const CAPTION = 'mt-2 text-center text-xs font-medium text-[#040949]/70';
+const SLIDE = 'w-full shrink-0 flex flex-col items-center snap-center snap-always md:w-auto md:block';
 
 /** A vertical video ad in a plain phone frame. Plays only while it is on screen. */
 const ReelVideo = ({ src, poster, label }: { src: string; poster: string; label: string }) => {
@@ -68,7 +69,7 @@ const ReelVideo = ({ src, poster, label }: { src: string; poster: string; label:
   }, [muted]);
 
   return (
-    <figure className="shrink-0 snap-center">
+    <figure className={SLIDE}>
       <div className={`${MEDIA_HEIGHT} aspect-[9/16] rounded-[28px] bg-[#0b0d1a] p-1.5 shadow-md`}>
         <div className="flex h-full flex-col overflow-hidden rounded-[22px] bg-black">
           <div className="relative min-h-0 flex-1">
@@ -133,6 +134,7 @@ const MetaAdPlacements = ({ onOpenImage }: { onOpenImage: (image: { src: string;
   const rowRef = useRef<HTMLDivElement>(null);
   const [showLeftHint, setShowLeftHint] = useState(false);
   const [showRightHint, setShowRightHint] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
     const row = rowRef.current;
@@ -141,6 +143,7 @@ const MetaAdPlacements = ({ onOpenImage }: { onOpenImage: (image: { src: string;
     const updateHints = () => {
       const maxScroll = row.scrollWidth - row.clientWidth;
       const hasOverflow = maxScroll > 1;
+      setActiveSlide(Math.max(0, Math.min(2, Math.round(row.scrollLeft / row.clientWidth))));
       setShowLeftHint(hasOverflow && row.scrollLeft > 4);
       setShowRightHint(hasOverflow && row.scrollLeft < maxScroll - 4);
     };
@@ -160,25 +163,23 @@ const MetaAdPlacements = ({ onOpenImage }: { onOpenImage: (image: { src: string;
   const scrollAds = (direction: -1 | 1) => {
     const row = rowRef.current;
     if (!row) return;
-    const firstItem = row.querySelector('figure');
-    const content = row.firstElementChild;
-    const gap = content ? parseFloat(window.getComputedStyle(content).gap) || 0 : 0;
-    const itemWidth = firstItem?.getBoundingClientRect().width ?? row.clientWidth * 0.8;
-    row.scrollBy({ left: direction * (itemWidth + gap), behavior: 'smooth' });
+    const current = Math.round(row.scrollLeft / row.clientWidth);
+    const next = Math.max(0, Math.min(2, current + direction));
+    row.scrollTo({ left: next * row.clientWidth, behavior: 'smooth' });
   };
 
   return (
     <div className="relative bg-[#f7f7f7]">
-      <div ref={rowRef} className="overflow-x-auto snap-x snap-mandatory">
-        <div className="flex w-max mx-auto gap-4 md:gap-6 px-5 md:px-6 py-6">
-          <figure className="shrink-0 snap-center">
+      <div ref={rowRef} data-testid="meta-ad-carousel" className="overflow-x-auto snap-x snap-mandatory">
+        <div className="flex w-full md:w-max mx-auto md:gap-6 md:px-6 py-6">
+          <figure className={SLIDE}>
             <button
               type="button"
               onClick={() => onOpenImage(META_FEED_AD)}
               aria-label={`View full-size: ${META_FEED_AD.alt}`}
-              className={`block ${MEDIA_HEIGHT} overflow-hidden rounded-xl bg-white pb-3 shadow-sm cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#040949]`}
+              className={`block w-[calc(100%-112px)] md:w-auto ${MEDIA_HEIGHT} overflow-hidden rounded-xl bg-white pb-3 shadow-sm cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#040949]`}
             >
-              <img src={META_FEED_AD.src} alt={META_FEED_AD.alt} loading="lazy" className="h-full w-auto max-w-none object-contain" />
+              <img src={META_FEED_AD.src} alt={META_FEED_AD.alt} loading="lazy" className="h-full w-full md:w-auto max-w-none object-contain" />
             </button>
             <figcaption className={CAPTION}>Facebook feed</figcaption>
           </figure>
@@ -189,12 +190,11 @@ const MetaAdPlacements = ({ onOpenImage }: { onOpenImage: (image: { src: string;
       </div>
       {showLeftHint && (
         <>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-[#f7f7f7] to-transparent md:hidden" />
           <button
             type="button"
             onClick={() => scrollAds(-1)}
             aria-label="Scroll ads left"
-            className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#040949] shadow-md md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#040949]"
+            className="absolute left-2 top-[194px] z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#040949] shadow-md md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#040949]"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -202,17 +202,21 @@ const MetaAdPlacements = ({ onOpenImage }: { onOpenImage: (image: { src: string;
       )}
       {showRightHint && (
         <>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-[#f7f7f7] to-transparent md:hidden" />
           <button
             type="button"
             onClick={() => scrollAds(1)}
             aria-label="Scroll ads right"
-            className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#040949] shadow-md md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#040949]"
+            className="absolute right-2 top-[194px] z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#040949] shadow-md md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#040949]"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
         </>
       )}
+      <div role="group" aria-label="Ad slides" className="flex justify-center gap-2 pb-5 md:hidden">
+        {[0, 1, 2].map((index) => (
+          <span key={index} role="img" aria-label={`Ad ${index + 1}${activeSlide === index ? ', current' : ''}`} className={`h-1.5 w-1.5 rounded-full ${activeSlide === index ? 'bg-[#040949]' : 'bg-[#040949]/25'}`} />
+        ))}
+      </div>
     </div>
   );
 };
