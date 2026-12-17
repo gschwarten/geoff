@@ -17,7 +17,7 @@ const CALENDLY_URL = 'https://calendly.com/geoff-schwarten/30min';
 const impacts = [
   { value: '100s', label: 'Patients referred into ongoing care' },
   { value: '3', label: 'Southern California markets, grown from 2 zip codes' },
-  { value: '2', label: 'Service line experiments, launched live' },
+  { value: '2', label: 'Additional service line experiments, launched live' },
   { value: 'Met', label: 'CAC target met' },
 ];
 
