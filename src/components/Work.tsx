@@ -217,7 +217,7 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
                         <ExternalLink className="h-5 w-5" />
                       </a>}
                     </div>
-                    <p className="text-gray-600 mb-4 whitespace-pre-line">{project.description}{project.caseStudyLink && <>{' '}<Link to={project.caseStudyLink} className="underline underline-offset-2 whitespace-nowrap hover:text-[#040949]">See more</Link></>}</p>
+                    <p className="text-gray-600 mb-6 whitespace-pre-line">{project.description}{project.caseStudyLink && <>{' '}<Link to={project.caseStudyLink} className="underline underline-offset-2 whitespace-nowrap hover:text-[#040949]">Read more</Link></>}</p>
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map((tag, tagIndex) => <Badge key={tagIndex} variant={selectedTags.includes(tag) ? "default" : "secondary"} className="cursor-pointer" onClick={() => handleTagClick(tag)}>
                           {tag}
