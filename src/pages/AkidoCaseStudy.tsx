@@ -40,7 +40,7 @@ interface CaseCard {
 
 const featured: CaseCard = {
   title: 'Launched Presence & Scaled Paid Search',
-  body: 'Google Ads across every high-intent search, from Suboxone and fentanyl treatment to detox and brand-name medications, each search intent with its own landing page. Expanded from LA County into Kern County and the Inland Empire, with Spanish-language pages.',
+  body: 'Started with research: a competitive scan, clinician interviews, call transcripts for the patient perspective, and a message house that shaped an on-brand site and every landing page headline. Then scaled Google Ads across high-intent searches, from Suboxone and fentanyl treatment to detox and brand-name medications, each with its own landing page. Expanded from LA County into Kern County and the Inland Empire, with Spanish-language pages.',
   images: [{ src: recovery.url, alt: 'Akido Recovery addiction treatment landing page' }],
 };
 
