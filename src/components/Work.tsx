@@ -3,7 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import akidoRecovery from '@/assets/akido-suboxone.png';
 import wonderschoolDashboard from '@/assets/wonderschool-dashboard.png';
 import { Badge } from '@/components/ui/badge';
-import { ExternalLink, X, Filter, ChevronDown, ChevronUp, HeartPulse } from 'lucide-react';
+import { ExternalLink, X, Filter, ChevronDown, ChevronUp, HeartPulse, ArrowRight } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import KnifeScroll from '@/components/KnifeScroll';
@@ -217,11 +217,15 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
                         <ExternalLink className="h-5 w-5" />
                       </a>}
                     </div>
-                    <p className="text-gray-600 mb-6 whitespace-pre-line">{project.description}{project.caseStudyLink && <>{' '}<Link to={project.caseStudyLink} className="underline underline-offset-2 whitespace-nowrap hover:text-[#040949]">Read more</Link></>}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag, tagIndex) => <Badge key={tagIndex} variant={selectedTags.includes(tag) ? "default" : "secondary"} className="cursor-pointer" onClick={() => handleTagClick(tag)}>
-                          {tag}
-                        </Badge>)}
+                    <p className="text-gray-600 whitespace-pre-line">{project.description}</p>
+                    {project.caseStudyLink && <Link to={project.caseStudyLink} className="mt-4 inline-flex items-center gap-1.5 font-medium text-[#040949] hover:underline">Read case study <ArrowRight className="h-4 w-4" /></Link>}
+                    <div className="mt-2 border-t border-[#040949]/10 pt-3">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-[#040949]/55 mb-2">Skills used</p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.tags.map((tag, tagIndex) => <Badge key={tagIndex} variant={selectedTags.includes(tag) ? "default" : "secondary"} className="cursor-pointer" onClick={() => handleTagClick(tag)}>
+                            {tag}
+                          </Badge>)}
+                      </div>
                     </div>
                   </CardContent>
                 </div>
