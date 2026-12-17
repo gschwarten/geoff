@@ -62,21 +62,6 @@ const playbookCards: CaseCard[] = [
   },
 ];
 
-const outcomes = [
-  {
-    headline: 'Hundreds of patients',
-    line: 'Medi-Cal patients referred into ongoing care, at our CAC target',
-  },
-  {
-    headline: '3 service lines',
-    line: 'Launched on the same growth playbook',
-  },
-  {
-    headline: '4 channels',
-    line: 'Paid search, Meta, print, and landing pages, built in-house',
-  },
-];
-
 const fitClasses: Record<NonNullable<CaseImage['fit']>, string> = {
   top: 'object-cover object-top',
   ad: 'object-cover object-[center_20%]',
@@ -144,7 +129,7 @@ const AkidoCaseStudy = () => {
     <div className="min-h-screen bg-[#accae5] text-[#040949]">
       <Navbar homeLinkPrefix="/" />
       <main className="max-w-6xl mx-auto px-6 pt-36 md:pt-44 pb-16 md:pb-24">
-        <header className="mb-10 md:mb-12">
+        <header className="mb-12 md:mb-16">
           <p className="text-sm font-semibold uppercase tracking-widest mb-3">Case study: Akido Labs · 2026</p>
           <h1 className="text-2xl md:text-4xl font-bold tracking-tight md:leading-tight max-w-4xl mb-5">
             Building an addiction treatment growth engine from zero
@@ -152,20 +137,10 @@ const AkidoCaseStudy = () => {
           <p className="text-lg leading-relaxed text-[#040949]/75 max-w-3xl">
             Launched and scaled patient acquisition for a Medi-Cal addiction treatment service in Southern California through paid channels, conversion rate optimization, and guerrilla marketing, then reused the playbook to prototype two more services.
           </p>
+          <p data-testid="results-line" className="mt-5 border-t border-[#040949]/30 pt-3 text-base font-normal leading-relaxed">
+            <span className="font-semibold">Results:</span> Hundreds of Medi-Cal patients referred into ongoing care at our CAC target · Playbook reused to launch 2 more services
+          </p>
         </header>
-
-        <section aria-label="Outcomes" className="mb-12 md:mb-16">
-          <ul className="grid md:grid-cols-3 gap-8 md:gap-12">
-            {outcomes.map((outcome) => (
-              <li key={outcome.headline} className="border-t border-[#040949]/50 pt-5">
-                <p className="text-3xl md:text-4xl font-bold leading-tight">{outcome.headline}</p>
-                <p className="mt-3 text-sm md:text-base font-normal leading-relaxed text-[#040949]/70">
-                  {outcome.line}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
 
         <section className="mb-12 md:mb-16">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-6">The engine: Akido Recovery</h2>
