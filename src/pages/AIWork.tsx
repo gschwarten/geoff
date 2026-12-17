@@ -72,18 +72,18 @@ const AIWork = () => {
   return (
     <div className="min-h-screen bg-[#accae5] text-[#040949]">
       <Navbar homeLinkPrefix="/" />
-      <main className="max-w-6xl mx-auto px-6 pt-36 md:pt-44 pb-16 md:pb-24">
-        <header className="mb-12 md:mb-16">
+      <main className="max-w-6xl mx-auto px-6 pt-28 md:pt-28 pb-16 md:pb-24">
+        <header className="mb-8">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-5">Things I've built with AI.</h1>
           <p className="text-lg leading-relaxed text-[#040949]/75">
             Growth work from 2026, mostly in healthcare. Each one pairs what shipped with how AI got it there.
           </p>
         </header>
 
-        <div className="space-y-8 md:space-y-12">
+        <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
-            <article key={project.title} className="grid md:grid-cols-2 gap-6 md:gap-10 bg-white rounded-xl p-6 md:p-8 items-center">
-              <div className={`grid gap-3 ${project.images.length === 2 ? 'grid-cols-2' : 'grid-cols-1'} ${index % 2 === 1 ? 'md:order-2' : ''}`}>
+            <article key={project.title} className={`grid gap-6 bg-white rounded-xl p-6 md:p-8 ${index === 0 ? 'md:col-span-2 md:grid-cols-[3fr_2fr] md:gap-8 items-center' : 'grid-cols-1 content-start'}`}>
+              <div className={`grid gap-3 ${project.images.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                 {project.images.map((image) => (
                   <button
                     key={image.src}
@@ -96,12 +96,12 @@ const AIWork = () => {
                       src={image.src}
                       alt={image.alt}
                       loading={index === 0 ? 'eager' : 'lazy'}
-                      className="w-full h-auto max-h-[420px] object-contain rounded-md"
+                      className={`w-full h-auto object-contain rounded-md ${index === 0 ? 'max-h-[420px]' : 'h-[260px] md:h-[300px]'}`}
                     />
                   </button>
                 ))}
               </div>
-              <div className={index % 2 === 1 ? 'md:order-1' : ''}>
+              <div>
                 <h2 className="text-2xl font-bold tracking-tight mb-5">{project.title}</h2>
                 <p className="text-gray-600 leading-relaxed mb-5"><span className="font-semibold text-[#040949]">What it is: </span>{project.what}</p>
                 <h3 className="font-semibold mb-2">How I built it</h3>
