@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Search } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
@@ -6,7 +7,7 @@ import recovery from '@/assets/ai-work/recovery-narrow.png.asset.json';
 import suboxone from '@/assets/ai-work/fb-suboxone.png.asset.json';
 import fentanyl from '@/assets/ai-work/fb-fentanyl.png.asset.json';
 import fieldCard from '@/assets/ai-work/card-la.png.asset.json';
-import brooklyn from '@/assets/ai-work/brooklyn-narrow.png.asset.json';
+import brooklyn from '@/assets/ai-work/brooklyn-narrow-1610.png.asset.json';
 import mediCal from '@/assets/ai-work/medi-cal.png.asset.json';
 
 const PAGE_TITLE = 'Akido Labs case study | Geoff Schwarten';
@@ -70,6 +71,60 @@ const playbookCards: CaseCard[] = [
   },
 ];
 
+interface FunnelStep {
+  label: string;
+  title: string;
+  copy: string;
+  ai?: string;
+  visual: 'searches' | 'ads' | 'landing' | 'card' | 'outcomes';
+}
+
+const searches = [
+  'suboxone near me',
+  'fentanyl treatment',
+  'how to quit fentanyl',
+  'detox from home',
+  'brixadi',
+  'tratamiento de suboxone',
+];
+
+const funnelSteps: FunnelStep[] = [
+  {
+    label: 'Search',
+    title: "People search when they're ready",
+    copy: 'Google Ads across every high-intent search, each intent with its own ad group and landing page. Expanded from LA County into Kern County and the Inland Empire, with Spanish-language pages.',
+    ai: 'Campaigns built through the Google Ads API with bulk files generated in Claude.',
+    visual: 'searches',
+  },
+  {
+    label: 'Ad',
+    title: 'The ad meets them where they are',
+    copy: 'On Meta, two angles tested head to head: medication fear vs. readiness.',
+    ai: 'Angles and copy drafted and pressure-tested with AI.',
+    visual: 'ads',
+  },
+  {
+    label: 'Landing page',
+    title: 'One page per intent, built to call',
+    copy: 'Every page leads with the phone number and a same-day promise, written for someone deciding in the next five minutes.',
+    ai: 'Research and page variants from a custom Claude Code skill; every page reviewed against a health copy rubric encoded as an AI skill.',
+    visual: 'landing',
+  },
+  {
+    label: 'Call',
+    title: 'Every call traces back to its source',
+    copy: 'Separate phone lines per channel and region, including field cards handed out by outreach staff in LA and Bakersfield, so every call ties to the search, ad, or card that drove it.',
+    ai: 'Print-ready card files designed and generated in code with Claude.',
+    visual: 'card',
+  },
+  {
+    label: 'Care',
+    title: 'From first call to ongoing care',
+    copy: 'Patients start medication fast and enroll in ongoing care management, not a one-time visit.',
+    visual: 'outcomes',
+  },
+];
+
 const outcomes = [
   'Hundreds of high-LTV Medi-Cal patients at our CAC target',
   '3 service lines launched on the same playbook',
@@ -82,8 +137,34 @@ const fitClasses: Record<NonNullable<CaseImage['fit']>, string> = {
   contain: 'object-contain',
 };
 
-const AkidoCaseStudy = () => {
+const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel' }) => {
   const [selectedImage, setSelectedImage] = useState<CaseImage | null>(null);
+  const [activeStep, setActiveStep] = useState(0);
+  const stepRefs = useRef<(HTMLElement | null)[]>([]);
+
+  // Funnel layout: the current step is the last panel whose top has passed the upper part of the screen.
+  useEffect(() => {
+    if (variant !== 'funnel') return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.45;
+      let current = 0;
+      stepRefs.current.forEach((panel, index) => {
+        if (panel && panel.getBoundingClientRect().top <= line) current = index;
+      });
+      setActiveStep(current);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [variant]);
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -97,12 +178,12 @@ const AkidoCaseStudy = () => {
     };
   }, []);
 
-  const renderImages = (card: CaseCard, frameClass: string, eager = false) => (
+  const renderImages = (images: CaseImage[], frameClass: string, eager = false) => (
     <div
-      className={`grid ${card.images.length === 2 ? 'grid-cols-2' : 'grid-cols-1'} items-center ${frameClass}`}
-      style={{ backgroundColor: card.images[0].background }}
+      className={`grid ${images.length === 2 ? 'grid-cols-2' : 'grid-cols-1'} items-center ${frameClass}`}
+      style={{ backgroundColor: images[0].background }}
     >
-      {card.images.map((image) => (
+      {images.map((image) => (
         <button
           key={image.src}
           type="button"
@@ -132,11 +213,112 @@ const AkidoCaseStudy = () => {
     </>
   );
 
+  const renderAiLine = (text: string) => (
+    <p className="text-sm text-gray-500 leading-relaxed">
+      <span className="mr-2 text-[11px] font-semibold uppercase tracking-wider text-[#040949]/70">Built with AI</span>
+      {text}
+    </p>
+  );
+
+  const renderStepVisual = (step: FunnelStep) => {
+    switch (step.visual) {
+      case 'searches':
+        return (
+          <ul className="flex flex-wrap gap-2.5 bg-[#e8f3ff] px-5 md:px-6 py-6">
+            {searches.map((query) => (
+              <li key={query} className="inline-flex items-center gap-2 rounded-full border border-[#040949]/15 bg-white px-4 py-2 text-sm md:text-base shadow-sm">
+                <Search className="h-4 w-4 text-[#040949]/50" aria-hidden="true" />
+                {query}
+              </li>
+            ))}
+          </ul>
+        );
+      case 'ads':
+        return renderImages(engineCards[0].images, '');
+      case 'landing':
+        return renderImages(featured.images, 'aspect-[16/10]');
+      case 'card':
+        return renderImages(engineCards[1].images, 'aspect-[732/432]');
+      case 'outcomes':
+        return (
+          <ul className="bg-[#040949] text-white px-5 md:px-6 divide-y divide-white/20">
+            {outcomes.map((outcome) => (
+              <li key={outcome} className="py-5 text-xl md:text-2xl font-bold leading-snug">{outcome}</li>
+            ))}
+          </ul>
+        );
+    }
+  };
+
+  const renderFunnel = () => (
+    <section className="mb-12 md:mb-16">
+      <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">The engine: Akido Recovery</h2>
+      <p className="text-lg leading-relaxed text-[#040949]/75 mb-6">
+        Every piece of the path from search to care, built in-house.
+      </p>
+
+      <nav aria-label="Steps in the path" className="hidden md:block sticky top-[76px] z-30 -mx-6 px-6 py-4 mb-8 bg-[#accae5]/95 backdrop-blur-sm">
+        <ol className="flex max-w-3xl mx-auto">
+          {funnelSteps.map((step, index) => {
+            const isCurrent = index === activeStep;
+            return (
+              <li key={step.label} className="relative flex-1 flex justify-center">
+                {index > 0 && (
+                  <span aria-hidden="true" className="absolute top-4 right-1/2 w-full h-px bg-[#040949]/40" />
+                )}
+                <button
+                  type="button"
+                  aria-current={isCurrent ? 'step' : undefined}
+                  onClick={() => stepRefs.current[index]?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  className="relative flex flex-col items-center gap-1.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#040949] focus-visible:ring-offset-2 focus-visible:ring-offset-[#accae5]"
+                >
+                  <span className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#040949] text-sm font-bold transition-colors ${isCurrent ? 'bg-[#040949] text-white' : 'bg-[#accae5] text-[#040949]'}`}>
+                    {index + 1}
+                  </span>
+                  <span className={`text-sm transition-opacity ${isCurrent ? 'font-bold' : 'font-medium opacity-70'}`}>{step.label}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+
+      <ol className="max-w-3xl mx-auto">
+        {funnelSteps.map((step, index) => (
+          <li key={step.label}>
+            {index > 0 && (
+              <div aria-hidden="true" className="flex flex-col items-center text-[#040949]/60 py-1">
+                <span className="h-8 w-px bg-current" />
+                <ChevronDown className="h-4 w-4 -mt-2" />
+              </div>
+            )}
+            <article
+              ref={(element) => { stepRefs.current[index] = element; }}
+              className="bg-white rounded-xl overflow-hidden scroll-mt-28 md:scroll-mt-44"
+            >
+              <div className="p-5 md:p-6">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#040949]/70 mb-2">
+                  Step {index + 1} <span className="sr-only">of {funnelSteps.length}</span>
+                  <span aria-hidden="true" className="mx-1.5">/</span>
+                  {step.label}
+                </p>
+                <h3 className="text-xl font-bold tracking-tight mb-2">{step.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{step.copy}</p>
+              </div>
+              {renderStepVisual(step)}
+              {step.ai && <div className="px-5 md:px-6 py-4">{renderAiLine(step.ai)}</div>}
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+
   const renderGrid = (cards: CaseCard[]) => (
     <div className="grid md:grid-cols-2 gap-6">
       {cards.map((card) => (
         <article key={card.title} className="bg-white rounded-xl overflow-hidden">
-          {renderImages(card, 'aspect-[16/10]')}
+          {renderImages(card.images, 'aspect-[16/10]')}
           <div className="p-5 md:p-6">{renderText(card)}</div>
         </article>
       ))}
@@ -157,6 +339,7 @@ const AkidoCaseStudy = () => {
           </p>
         </header>
 
+        {variant === 'funnel' ? renderFunnel() : (<>
         <section aria-label="Outcomes" className="mb-12 md:mb-16">
           <ul className="grid md:grid-cols-3 gap-6 md:gap-8">
             {outcomes.map((outcome) => (
@@ -173,11 +356,12 @@ const AkidoCaseStudy = () => {
         <section className="mb-12 md:mb-16">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-6">The engine: Akido Recovery</h2>
           <article className="bg-white rounded-xl overflow-hidden grid md:grid-cols-[3fr_2fr] mb-6">
-            {renderImages(featured, 'aspect-[16/10] md:aspect-auto md:min-h-[380px]', true)}
+            {renderImages(featured.images, 'aspect-[16/10] md:aspect-auto md:min-h-[380px]', true)}
             <div className="p-5 md:p-8 self-center">{renderText(featured)}</div>
           </article>
           {renderGrid(engineCards)}
         </section>
+        </>)}
 
         <section>
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">The playbook, reused</h2>
