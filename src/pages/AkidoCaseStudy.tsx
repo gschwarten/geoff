@@ -328,9 +328,9 @@ const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel
       <Navbar homeLinkPrefix="/" />
       <main className="max-w-6xl mx-auto px-6 pt-36 md:pt-44 pb-16 md:pb-24">
         <header className="mb-10 md:mb-12">
-          <p className="text-sm font-semibold uppercase tracking-widest mb-3">Case study</p>
-          <h1 className="text-3xl md:text-5xl font-bold tracking-tight md:leading-tight max-w-4xl mb-5">
-            Akido Labs: Building an addiction treatment growth engine from zero
+          <p className="text-sm font-semibold uppercase tracking-widest mb-3">Case study: Akido Labs</p>
+          <h1 className="text-2xl md:text-4xl font-bold tracking-tight md:leading-tight max-w-4xl mb-5">
+            Building an addiction treatment growth engine from zero
           </h1>
           <p className="text-lg leading-relaxed text-[#040949]/75 max-w-3xl">
             2026. Paid acquisition for a Medi-Cal addiction treatment service in Southern California, then the same playbook ported to two new service lines.
