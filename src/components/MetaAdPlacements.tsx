@@ -26,6 +26,8 @@ const ReelVideo = ({ src, poster, label }: { src: string; poster: string; label:
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const [muted, setMuted] = useState(true);
+  // The call to action appears last, like an end card. It also shows when the video cannot play.
+  const [showCta, setShowCta] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -42,14 +44,22 @@ const ReelVideo = ({ src, poster, label }: { src: string; poster: string; label:
     );
     observer.observe(video);
     const showProgress = () => {
-      if (progressRef.current && video.duration) {
-        progressRef.current.style.width = `${(video.currentTime / video.duration) * 100}%`;
-      }
+      const hasDuration = Number.isFinite(video.duration) && video.duration > 0;
+      if (!hasDuration) return;
+      const played = video.currentTime / video.duration;
+      if (progressRef.current) progressRef.current.style.width = `${played * 100}%`;
+      setShowCta(played >= 0.8);
     };
+    const showCtaOnFailure = () => setShowCta(true);
     video.addEventListener('timeupdate', showProgress);
+    video.addEventListener('seeked', showProgress);
+    video.addEventListener('error', showCtaOnFailure);
+    if (video.error) showCtaOnFailure();
     return () => {
       observer.disconnect();
       video.removeEventListener('timeupdate', showProgress);
+      video.removeEventListener('seeked', showProgress);
+      video.removeEventListener('error', showCtaOnFailure);
     };
   }, []);
 
@@ -85,7 +95,10 @@ const ReelVideo = ({ src, poster, label }: { src: string; poster: string; label:
               </div>
             </div>
           </div>
-          <span className="absolute bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0b0d1a] shadow-sm">
+          <span
+            data-testid="reel-cta"
+            className={`absolute bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0b0d1a] shadow-sm transition-[opacity,transform] duration-300 ease-out ${showCta ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
+          >
             Contact us
           </span>
         </div>
