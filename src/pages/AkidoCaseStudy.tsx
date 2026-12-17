@@ -113,9 +113,18 @@ const funnelSteps: FunnelStep[] = [
 ];
 
 const outcomes = [
-  'Hundreds of high-LTV Medi-Cal patients at our CAC target',
-  '3 service lines launched on the same playbook',
-  'Paid search, Meta, print, and landing pages built in-house',
+  {
+    headline: 'Hundreds of patients',
+    line: 'Medi-Cal patients referred into ongoing care, at our CAC target',
+  },
+  {
+    headline: '3 service lines',
+    line: 'Launched on the same growth playbook',
+  },
+  {
+    headline: '4 channels',
+    line: 'Paid search, Meta, print, and landing pages, built in-house',
+  },
 ];
 
 const fitClasses: Record<NonNullable<CaseImage['fit']>, string> = {
@@ -219,7 +228,12 @@ const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel
         return (
           <ul className="bg-[#040949] text-white px-5 md:px-6 divide-y divide-white/20">
             {outcomes.map((outcome) => (
-              <li key={outcome} className="py-5 text-xl md:text-2xl font-bold leading-snug">{outcome}</li>
+              <li key={outcome.headline} className="py-5">
+                <p className="text-3xl md:text-4xl font-bold leading-tight">{outcome.headline}</p>
+                <p className="mt-2 text-sm md:text-base font-normal leading-relaxed text-white/75">
+                  {outcome.line}
+                </p>
+              </li>
             ))}
           </ul>
         );
@@ -310,22 +324,22 @@ const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel
             Building an addiction treatment growth engine from zero
           </h1>
           <p className="text-lg leading-relaxed text-[#040949]/75 max-w-3xl">
-            Launching a presence and building the growth engine for a Medi-Cal addiction treatment service in Southern California. The project established growth channels, optimized patient acquisition conversion, and reused the growth playbook to prototype 2 additional services for the company.
+            Launched and scaled patient acquisition for a Medi-Cal addiction treatment service in Southern California through paid channels, conversion rate optimization, and guerrilla marketing, then reused the playbook to prototype two more services.
           </p>
         </header>
 
         {variant === 'funnel' ? renderFunnel() : (<>
         <section aria-label="Outcomes" className="mb-12 md:mb-16">
-          <ul className="grid md:grid-cols-3 gap-6 md:gap-8">
+          <ul className="grid md:grid-cols-3 gap-8 md:gap-12">
             {outcomes.map((outcome) => (
-              <li key={outcome} className="border-t-2 border-[#040949] pt-4 text-xl md:text-2xl font-bold leading-snug">
-                {outcome}
+              <li key={outcome.headline} className="border-t border-[#040949]/50 pt-5">
+                <p className="text-3xl md:text-4xl font-bold leading-tight">{outcome.headline}</p>
+                <p className="mt-3 text-sm md:text-base font-normal leading-relaxed text-[#040949]/70">
+                  {outcome.line}
+                </p>
               </li>
             ))}
           </ul>
-          <p className="text-sm text-[#040949]/75 mt-5">
-            Each patient enrolled in ongoing care management, not a one-time visit.
-          </p>
         </section>
 
         <section className="mb-12 md:mb-16">
