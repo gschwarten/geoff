@@ -41,17 +41,17 @@ const featured: CaseCard = {
 
 /** The Meta ads card shows its three ad placements through MetaAdPlacements, not images. */
 const metaCard: CaseCard = {
-  title: 'Meta ads',
+  title: 'Testing into Message Angle and Format Fit',
   body: 'Static and video ads on Facebook and Instagram, testing angles head to head: medication fear ("Suboxone sound scary?") vs. readiness to quit fentanyl, each with a matching landing page.',
   ai: 'Angles, scripts, and copy drafted and pressure-tested with AI; video ads produced with AI tools; pages built in Lovable.',
   images: [],
 };
 
 const fieldCardCase: CaseCard = {
-  title: 'Field cards',
-  body: 'Cards for outreach staff in LA and Bakersfield, each region with its own phone line and QR code so every call traces back to where the card was handed out.',
+  title: 'Utilizing Health Workers and NPs in the Field',
+  body: 'Cards handed out by community health workers and nurse practitioners in LA and Bakersfield, each region with its own phone line and QR code so every call traces back to where the card was handed out.',
   ai: 'Print-ready files designed and generated in code with Claude.',
-  images: [{ src: fieldCard.url, alt: 'Akido Recovery LA outreach card with phone line and QR code', fit: 'contain', background: '#e7daf8' }],
+  images: [{ src: fieldCard.url, alt: 'Akido Recovery LA field card with phone line and QR code', fit: 'contain', background: '#e7daf8' }],
 };
 
 const playbookCards: CaseCard[] = [
@@ -111,7 +111,7 @@ const funnelSteps: FunnelStep[] = [
   {
     label: 'Call',
     title: 'Every call traces back to its source',
-    copy: 'Separate phone lines per channel and region, including field cards handed out by outreach staff in LA and Bakersfield, so every call ties to the search, ad, or card that drove it.',
+    copy: 'Separate phone lines per channel and region, including field cards handed out by community health workers and nurse practitioners in LA and Bakersfield, so every call ties to the search, ad, or card that drove it.',
     ai: 'Print-ready card files designed and generated in code with Claude.',
     visual: 'card',
   },
