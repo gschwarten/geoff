@@ -4,9 +4,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import recovery from '@/assets/ai-work/recovery-narrow.png.asset.json';
-import suboxone from '@/assets/ai-work/fb-suboxone.png.asset.json';
-import fentanyl from '@/assets/ai-work/fb-fentanyl.png.asset.json';
-import fieldCard from '@/assets/ai-work/card-la.png.asset.json';
+import MetaAdPlacements from '@/components/MetaAdPlacements';
+import fieldCard from '@/assets/ai-work/card-la-trim.png.asset.json';
 import brooklyn from '@/assets/ai-work/brooklyn-narrow-1610.png.asset.json';
 import mediCal from '@/assets/ai-work/medi-cal.png.asset.json';
 
@@ -22,6 +21,8 @@ interface CaseImage {
   fit?: 'top' | 'ad' | 'contain';
   /** Frame colour behind an image that does not fill its frame. */
   background?: string;
+  /** Small images enlarge to their own size instead of stretching to the lightbox width. */
+  naturalSize?: boolean;
 }
 
 interface CaseCard {
@@ -38,23 +39,20 @@ const featured: CaseCard = {
   images: [{ src: recovery.url, alt: 'Akido Recovery addiction treatment landing page' }],
 };
 
-const engineCards: CaseCard[] = [
-  {
-    title: 'Meta ads',
-    body: 'Two angles tested head to head: medication fear ("Suboxone sound scary?") vs. readiness ("Get help quitting fentanyl."), each with a matching landing page.',
-    ai: 'Angles and copy drafted and pressure-tested with AI; pages built in Lovable.',
-    images: [
-      { src: suboxone.url, alt: 'Akido Recovery creative: Suboxone sound scary?', fit: 'ad', background: '#e7daf8' },
-      { src: fentanyl.url, alt: 'Akido Recovery creative: Get help quitting fentanyl.', fit: 'ad', background: '#e7daf8' },
-    ],
-  },
-  {
-    title: 'Field cards',
-    body: 'Cards for outreach staff in LA and Bakersfield, each region with its own phone line and QR code so every call traces back to where the card was handed out.',
-    ai: 'Print-ready files designed and generated in code with Claude.',
-    images: [{ src: fieldCard.url, alt: 'Akido Recovery LA outreach card with phone line and QR code', fit: 'contain', background: '#e7daf8' }],
-  },
-];
+/** The Meta ads card shows its three ad placements through MetaAdPlacements, not images. */
+const metaCard: CaseCard = {
+  title: 'Meta ads',
+  body: 'Static and video ads on Facebook and Instagram, testing two angles head to head: medication fear ("Suboxone sound scary?") vs. Medi-Cal coverage ("Is Suboxone covered if I have Medi-Cal?"), each with a matching landing page.',
+  ai: 'Angles, scripts, and copy drafted and pressure-tested with AI; video ads produced with AI tools; pages built in Lovable.',
+  images: [],
+};
+
+const fieldCardCase: CaseCard = {
+  title: 'Field cards',
+  body: 'Cards for outreach staff in LA and Bakersfield, each region with its own phone line and QR code so every call traces back to where the card was handed out.',
+  ai: 'Print-ready files designed and generated in code with Claude.',
+  images: [{ src: fieldCard.url, alt: 'Akido Recovery LA outreach card with phone line and QR code', fit: 'contain', background: '#e7daf8' }],
+};
 
 const playbookCards: CaseCard[] = [
   {
@@ -99,8 +97,8 @@ const funnelSteps: FunnelStep[] = [
   {
     label: 'Ad',
     title: 'The ad meets them where they are',
-    copy: 'On Meta, two angles tested head to head: medication fear vs. readiness.',
-    ai: 'Angles and copy drafted and pressure-tested with AI.',
+    copy: 'Static and video ads on Facebook and Instagram, testing medication fear vs. Medi-Cal coverage.',
+    ai: 'Angles, scripts, and copy drafted and pressure-tested with AI.',
     visual: 'ads',
   },
   {
@@ -234,11 +232,11 @@ const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel
           </ul>
         );
       case 'ads':
-        return renderImages(engineCards[0].images, '');
+        return <MetaAdPlacements onOpenImage={setSelectedImage} />;
       case 'landing':
         return renderImages(featured.images, 'aspect-[16/10]');
       case 'card':
-        return renderImages(engineCards[1].images, 'aspect-[732/432]');
+        return renderImages(fieldCardCase.images, 'aspect-[728/428]');
       case 'outcomes':
         return (
           <ul className="bg-[#040949] text-white px-5 md:px-6 divide-y divide-white/20">
@@ -359,7 +357,20 @@ const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel
             {renderImages(featured.images, 'aspect-[16/10] md:aspect-auto md:min-h-[380px]', true)}
             <div className="p-5 md:p-8 self-center">{renderText(featured)}</div>
           </article>
-          {renderGrid(engineCards)}
+          <article className="bg-white rounded-xl overflow-hidden mb-6">
+            <MetaAdPlacements onOpenImage={setSelectedImage} />
+            <div className="p-5 md:p-8 grid md:grid-cols-[3fr_2fr] gap-x-10 gap-y-3 items-start">
+              <div>
+                <h3 className="text-xl font-bold tracking-tight mb-2">{metaCard.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{metaCard.body}</p>
+              </div>
+              <div className="md:pt-9">{renderAiLine(metaCard.ai)}</div>
+            </div>
+          </article>
+          <article className="bg-white rounded-xl overflow-hidden grid md:grid-cols-2">
+            {renderImages(fieldCardCase.images, 'aspect-[728/428]')}
+            <div className="p-5 md:p-8 self-center">{renderText(fieldCardCase)}</div>
+          </article>
         </section>
         </>)}
 
@@ -388,7 +399,7 @@ const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel
       <Dialog open={!!selectedImage} onOpenChange={(open) => { if (!open) setSelectedImage(null); }}>
         <DialogContent className="w-[calc(100%-2rem)] max-w-[1200px] max-h-[90vh] overflow-auto rounded-lg p-6 pt-12" aria-describedby={undefined}>
           <DialogTitle className="sr-only">{selectedImage?.alt}</DialogTitle>
-          {selectedImage && <img src={selectedImage.src} alt={selectedImage.alt} className="w-full h-auto object-contain rounded-md" />}
+          {selectedImage && <img src={selectedImage.src} alt={selectedImage.alt} className={`h-auto object-contain rounded-md ${selectedImage.naturalSize ? 'max-w-full mx-auto' : 'w-full'}`} />}
         </DialogContent>
       </Dialog>
     </div>
