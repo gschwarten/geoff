@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import recovery from '@/assets/ai-work/recovery-narrow.png.asset.json';
+import recovery from '@/assets/ai-work/recovery-tall.png.asset.json';
 import MetaAdPlacements from '@/components/MetaAdPlacements';
 import fieldCard from '@/assets/ai-work/card-la-trim.png.asset.json';
 import brooklyn from '@/assets/ai-work/brooklyn-narrow-1610.png.asset.json';
@@ -12,6 +12,13 @@ const PAGE_TITLE = 'Akido Labs case study | Geoff Schwarten';
 const PAGE_DESCRIPTION =
   'Building an addiction treatment growth engine from zero: paid search, Meta, print, and landing pages.';
 const CALENDLY_URL = 'https://calendly.com/geoff-schwarten/30min';
+
+const impacts = [
+  { value: '100s', label: 'Patients referred into ongoing care' },
+  { value: '3', label: 'Southern California markets, grown from 2 zip codes' },
+  { value: '2', label: 'Service line experiments, launched live' },
+  { value: 'Hit', label: 'Our CAC target' },
+];
 
 interface CaseImage {
   src: string;
@@ -31,7 +38,7 @@ interface CaseCard {
 }
 
 const featured: CaseCard = {
-  title: 'Paid search and landing pages',
+  title: 'Launched Presence & Scaled Paid Search',
   body: 'Google Ads across every high-intent search, from Suboxone and fentanyl treatment to detox and brand-name medications, each search intent with its own landing page. Expanded from LA County into Kern County and the Inland Empire, with Spanish-language pages.',
   images: [{ src: recovery.url, alt: 'Akido Recovery addiction treatment landing page' }],
 };
@@ -137,15 +144,23 @@ const AkidoCaseStudy = () => {
           <p className="text-lg leading-relaxed text-[#040949]/75 max-w-3xl">
             Launched and scaled patient acquisition for a Medi-Cal addiction treatment service in Southern California through paid channels, conversion rate optimization, and guerrilla marketing, then reused the playbook to prototype two more services.
           </p>
-          <p data-testid="results-line" className="mt-5 border-t border-[#040949]/30 pt-3 text-base font-normal leading-relaxed">
-            <span className="font-semibold">Results:</span> Hundreds of Medi-Cal patients referred into ongoing care at our CAC target · Playbook reused to launch 2 more services
-          </p>
+          <div className="mt-6 rounded-xl border border-[#040949]/10 bg-white px-6 py-5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#040949]/60">The Impact</p>
+            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
+              {impacts.map((impact) => (
+                <div key={impact.value}>
+                  <p className="text-2xl md:text-3xl font-semibold leading-tight text-[#3b6e96]">{impact.value}</p>
+                  <p className="mt-1 text-sm font-normal leading-snug text-[#040949]">{impact.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </header>
 
         <section className="mb-12 md:mb-16">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-6">The engine: Akido Recovery</h2>
           <article className="bg-white rounded-xl overflow-hidden grid md:grid-cols-[3fr_2fr] mb-6">
-            {renderImages(featured.images, 'aspect-[16/10] md:aspect-auto md:min-h-[380px]', true)}
+            {renderImages(featured.images, 'aspect-[4/5] md:aspect-auto md:min-h-[520px]', true)}
             <div className="p-5 md:p-8 self-center">{renderText(featured)}</div>
           </article>
           <article className="bg-white rounded-xl overflow-hidden mb-6">
