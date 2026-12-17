@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import recovery from '@/assets/ai-work/recovery.png.asset.json';
+import recovery from '@/assets/ai-work/recovery-narrow.png.asset.json';
 import suboxone from '@/assets/ai-work/fb-suboxone.png.asset.json';
 import fentanyl from '@/assets/ai-work/fb-fentanyl.png.asset.json';
 import fieldCard from '@/assets/ai-work/card-la.png.asset.json';
-import brooklyn from '@/assets/ai-work/brooklyn.png.asset.json';
+import brooklyn from '@/assets/ai-work/brooklyn-narrow.png.asset.json';
 import mediCal from '@/assets/ai-work/medi-cal.png.asset.json';
 
 const PAGE_TITLE = 'Akido Labs case study | Geoff Schwarten';
