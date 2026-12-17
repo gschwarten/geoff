@@ -17,7 +17,6 @@ import Sequencing from "./pages/Sequencing";
 import HipaaHelper from "./pages/HipaaHelper";
 import WeeklyReadout from "./pages/WeeklyReadout";
 import AkidoCaseStudy from "./pages/AkidoCaseStudy";
-import AkidoFunnel from "./pages/AkidoFunnel";
 
 const queryClient = new QueryClient();
 
@@ -40,7 +39,6 @@ const App = () => (
           <Route path="/hipaa-helper" element={<HipaaHelper />} />
           <Route path="/weekly-readout" element={<WeeklyReadout />} />
           <Route path="/work/akido" element={<AkidoCaseStudy />} />
-          <Route path="/work/akido-funnel" element={<AkidoFunnel />} />
           <Route path="/ai-work" element={<Navigate to="/work/akido" replace />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

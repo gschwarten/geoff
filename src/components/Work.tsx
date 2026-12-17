@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import akidoRecovery from '@/assets/akido-suboxone.png';
 import wonderschoolDashboard from '@/assets/wonderschool-dashboard.png';
-import akidoCaseStudyImage from '@/assets/ai-work/recovery.png.asset.json';
 import { Badge } from '@/components/ui/badge';
 import { ExternalLink, X, Filter, ChevronDown, ChevronUp, HeartPulse } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import KnifeScroll from '@/components/KnifeScroll';
+import { Link } from 'react-router-dom';
 
 interface Project {
   title: string;
@@ -17,16 +17,18 @@ interface Project {
   link: string;
   isGif?: boolean;
   fullWidth?: boolean;
+  /** In-site case study this card opens instead of its outside link. */
+  caseStudyLink?: string;
 }
 
 interface WorkProps {
   variant?: 'default' | 'zipline';
   pinProjects?: string[];
-  /** Shows the Akido Labs case study card first. Home page only. */
-  showCaseStudy?: boolean;
+  /** Points the Help Line card at the Akido Labs case study. Home page only. */
+  linkToCaseStudy?: boolean;
 }
 
-const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, showCaseStudy = false }) => {
+const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCaseStudy = false }) => {
   const isZipline = variant === 'zipline';
 
   const wonderschoolProject: Project = isZipline ? {
@@ -45,21 +47,13 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, showCaseS
     isGif: false
   };
 
-  const akidoCaseStudy: Project = {
-    title: 'Building an Addiction Treatment Growth Engine from Zero',
-    description: 'Akido Labs. Launched and scaled patient acquisition for a Medi-Cal addiction treatment service in Southern California.\n\nPaid search, Meta, print, and landing pages built in-house.',
-    tags: ['0→1', 'Healthcare', 'Performance Marketing', 'Google Ads'],
-    imageUrl: akidoCaseStudyImage.url,
-    link: '/work/akido',
-    isGif: false
-  };
-
-  const projects: Project[] = [...(showCaseStudy ? [akidoCaseStudy] : []), {
+  const projects: Project[] = [{
     title: 'Launching a Substance Use Disorder Help Line',
     description: 'Built the digital patient acquisition engine from scratch for a fentanyl-focused treatment line within a regulated healthcare environment.\n\nVibe-coded the site, launched Google and Meta campaigns, and used intake and call data to track the full funnel, pinpoint drop-off, and prioritize fixes.\n\nContinually reduced cost per call while increasing volume, proving the model could sustainably acquire patients.',
     tags: ['0→1', 'Healthcare', 'Performance Marketing', 'Compliance', 'Google Ads', 'Conversion Rate Optimization', 'UX', 'Analytics', 'Growth Strategy', 'Funnel Analysis', 'Product Growth', 'Vibe Coding'],
     imageUrl: akidoRecovery,
     link: 'https://akidorecovery.com',
+    caseStudyLink: linkToCaseStudy ? '/work/akido' : undefined,
     isGif: false
   }, {
     title: 'Scaling a Learning Business from Scratch',
@@ -194,17 +188,21 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, showCaseS
           {filteredProjects.length > 0 ? filteredProjects.map((project, index) => <Card key={index} className={`overflow-hidden transition-all hover:shadow-lg ${project.fullWidth ? 'md:col-span-2' : ''}`}>
                 <div className={`${project.fullWidth ? 'flex flex-col md:flex-row' : ''}`}>
                   <div className={`${project.fullWidth ? 'md:w-1/2' : ''} aspect-video relative overflow-hidden`}>
-                    {project.imageUrl ? <div className="absolute inset-0">
+                    {project.imageUrl ? (project.caseStudyLink ? <Link to={project.caseStudyLink} className="absolute inset-0 block" aria-label={`Read the case study: ${project.title}`}>
                         <img src={project.imageUrl} alt={project.title} className="w-full h-full object-cover" />
-                      </div> : <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+                      </Link> : <div className="absolute inset-0">
+                        <img src={project.imageUrl} alt={project.title} className="w-full h-full object-cover" />
+                      </div>) : <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
                         <span className="text-gray-400 text-lg">Project Image</span>
                       </div>}
                     {!project.fullWidth && <TooltipProvider>
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <a href={project.link} className="absolute top-4 right-4 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-colors" aria-label={`View ${project.title}`}>
+                          {project.caseStudyLink ? <Link to={project.caseStudyLink} className="absolute top-4 right-4 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-colors" aria-label={`View ${project.title}`}>
                             <ExternalLink className="h-5 w-5" />
-                          </a>
+                          </Link> : <a href={project.link} className="absolute top-4 right-4 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-colors" aria-label={`View ${project.title}`}>
+                            <ExternalLink className="h-5 w-5" />
+                          </a>}
                         </TooltipTrigger>
                         <TooltipContent>
                           <p>Visit project</p>
@@ -212,14 +210,14 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, showCaseS
                       </Tooltip>
                     </TooltipProvider>}
                   </div>
-                  <CardContent className={`p-6 ${project.fullWidth ? 'md:w-1/2 flex flex-col justify-center' : ''}`}>
+                  <CardContent className={`p-6 ${linkToCaseStudy ? 'pb-8' : ''} ${project.fullWidth ? 'md:w-1/2 flex flex-col justify-center' : ''}`}>
                     <div className="flex items-start justify-between">
                       <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
                       {project.fullWidth && <a href={project.link} className="ml-3 mt-1 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-colors" aria-label={`View ${project.title}`}>
                         <ExternalLink className="h-5 w-5" />
                       </a>}
                     </div>
-                    <p className="text-gray-600 mb-4 whitespace-pre-line">{project.description}</p>
+                    <p className="text-gray-600 mb-4 whitespace-pre-line">{project.description}{project.caseStudyLink && <>{' '}<Link to={project.caseStudyLink} className="underline underline-offset-2 hover:text-[#040949]">See more</Link></>}</p>
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map((tag, tagIndex) => <Badge key={tagIndex} variant={selectedTags.includes(tag) ? "default" : "secondary"} className="cursor-pointer" onClick={() => handleTagClick(tag)}>
                           {tag}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Heart, Link as LinkIcon, MessageCircle, MoreHorizontal, Send, Volume2, VolumeX, X } from 'lucide-react';
 import feedAd from '@/assets/ai-work/fb-feed-fentanyl.png.asset.json';
 import avatar from '@/assets/ai-work/akido-avatar.png.asset.json';
 import reelSunset from '@/assets/ai-work/reel-suboxone-scary-sunset.mp4.asset.json';
@@ -69,47 +69,59 @@ const ReelVideo = ({ src, poster, label }: { src: string; poster: string; label:
 
   return (
     <figure className="shrink-0 snap-center">
-      <div className={`relative ${MEDIA_HEIGHT} aspect-[9/16] rounded-[28px] bg-[#0b0d1a] p-1.5 shadow-md`}>
-        <video
-          ref={videoRef}
-          src={src}
-          poster={poster}
-          aria-label={label}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="w-full h-full rounded-[22px] object-cover"
-        />
-        {/* Sponsored story header and call to action, as the ad showed on Instagram. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-1.5 overflow-hidden rounded-[22px]">
-          <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/55 to-transparent px-2.5 pt-2.5 pb-8">
-            <span className="block h-0.5 overflow-hidden rounded-full bg-white/40">
-              <span ref={progressRef} className="block h-full w-0 bg-white" />
-            </span>
-            <div className="mt-2.5 flex items-center gap-2">
-              <img src={avatar.url} alt="" className="h-7 w-7 shrink-0 rounded-full bg-white ring-1 ring-white" />
-              <div className="leading-tight text-white">
-                <p className="text-xs font-semibold">Akido Labs</p>
-                <p className="text-[10px] opacity-80">Sponsored</p>
+      <div className={`${MEDIA_HEIGHT} aspect-[9/16] rounded-[28px] bg-[#0b0d1a] p-1.5 shadow-md`}>
+        <div className="flex h-full flex-col overflow-hidden rounded-[22px] bg-black">
+          <div className="relative min-h-0 flex-1">
+            <video
+              ref={videoRef}
+              src={src}
+              poster={poster}
+              aria-label={label}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-cover"
+            />
+            {/* Story ad header and call to action, as the ad showed on Instagram. */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+              <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/55 to-transparent px-2.5 pt-2.5 pb-8">
+                <span className="block h-0.5 overflow-hidden rounded-full bg-white/40">
+                  <span ref={progressRef} className="block h-full w-0 bg-white" />
+                </span>
+                <div className="mt-2.5 flex items-center gap-2 text-white">
+                  <img src={avatar.url} alt="" className="h-7 w-7 shrink-0 rounded-full bg-white ring-1 ring-white" />
+                  <p className="text-xs font-semibold leading-tight">Akido Labs</p>
+                  <MoreHorizontal className="ml-auto h-4 w-4 shrink-0" />
+                  <X className="h-4 w-4 shrink-0" />
+                </div>
               </div>
+              <span
+                data-testid="reel-cta"
+                className={`absolute bottom-11 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0b0d1a] shadow-sm transition-[opacity,transform] duration-300 ease-out ${showCta ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
+              >
+                <LinkIcon className="h-3.5 w-3.5 text-[#3b82f6]" />
+                Learn more
+              </span>
             </div>
+            <button
+              type="button"
+              onClick={() => setMuted((value) => !value)}
+              aria-label={muted ? 'Unmute video' : 'Mute video'}
+              className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {muted ? <VolumeX className="h-3.5 w-3.5" aria-hidden="true" /> : <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />}
+            </button>
           </div>
-          <span
-            data-testid="reel-cta"
-            className={`absolute bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0b0d1a] shadow-sm transition-[opacity,transform] duration-300 ease-out ${showCta ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
-          >
-            Contact us
-          </span>
+          <div aria-hidden="true" data-testid="reel-footer" className="flex h-9 shrink-0 items-center justify-between bg-black px-3 text-white">
+            <span className="text-[11px] font-medium">Ad</span>
+            <span className="flex items-center gap-3">
+              <Heart className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4" />
+              <Send className="h-4 w-4" />
+            </span>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setMuted((value) => !value)}
-          aria-label={muted ? 'Unmute video' : 'Mute video'}
-          className="absolute bottom-3.5 right-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
-          {muted ? <VolumeX className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
-        </button>
       </div>
       <figcaption className={CAPTION}>Instagram Reels</figcaption>
     </figure>
