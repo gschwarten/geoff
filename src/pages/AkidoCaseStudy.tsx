@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Check } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
@@ -17,7 +18,7 @@ const impacts = [
   { value: '100s', label: 'Patients referred into ongoing care' },
   { value: '3', label: 'Southern California markets, grown from 2 zip codes' },
   { value: '2', label: 'Service line experiments, launched live' },
-  { value: 'Hit', label: 'Our CAC target' },
+  { value: 'Met', label: 'CAC target met' },
 ];
 
 interface CaseImage {
@@ -116,17 +117,17 @@ const AkidoCaseStudy = () => {
 
   const renderText = (card: CaseCard) => (
     <>
-      <h3 className="text-xl font-bold tracking-tight mb-2">{card.title}</h3>
+      <h3 className="text-xl font-bold tracking-tight mb-3">{card.title}</h3>
       <p className="text-gray-600 leading-relaxed">{card.body}</p>
     </>
   );
 
   const renderGrid = (cards: CaseCard[]) => (
-    <div className="grid md:grid-cols-2 gap-6">
+    <div className="grid md:grid-cols-2 gap-8">
       {cards.map((card) => (
         <article key={card.title} className="bg-white rounded-xl overflow-hidden">
           {renderImages(card.images, 'aspect-[16/10]')}
-          <div className="p-5 md:p-6">{renderText(card)}</div>
+          <div className="p-6 md:p-8">{renderText(card)}</div>
         </article>
       ))}
     </div>
@@ -136,52 +137,54 @@ const AkidoCaseStudy = () => {
     <div className="min-h-screen bg-[#accae5] text-[#040949]">
       <Navbar homeLinkPrefix="/" />
       <main className="max-w-6xl mx-auto px-6 pt-36 md:pt-44 pb-16 md:pb-24">
-        <header className="mb-12 md:mb-16">
-          <p className="text-sm font-semibold uppercase tracking-widest mb-3">Case study: Akido Labs · 2026</p>
-          <h1 className="text-2xl md:text-4xl font-bold tracking-tight md:leading-tight max-w-4xl mb-5">
+        <header className="mb-20 md:mb-28">
+          <p className="text-sm font-semibold uppercase tracking-widest mb-4">Case study: Akido Labs · 2026</p>
+          <h1 className="text-2xl md:text-4xl font-bold tracking-tight md:leading-tight max-w-4xl mb-6">
             Building an addiction treatment growth engine from zero
           </h1>
-          <p className="text-lg leading-relaxed text-[#040949]/75 max-w-3xl">
+          <p className="text-lg leading-[1.75] text-[#040949]/75 max-w-3xl">
             Launched and scaled patient acquisition for a Medi-Cal addiction treatment service in Southern California through paid channels, conversion rate optimization, and guerrilla marketing, then reused the playbook to prototype two more services.
           </p>
-          <div className="mt-6 rounded-xl border border-[#040949]/10 bg-white px-6 py-5">
+          <div className="mt-10 rounded-xl border border-[#040949]/10 bg-white px-6 py-6 md:px-8 md:py-7">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#040949]/60">The Impact</p>
-            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
               {impacts.map((impact) => (
                 <div key={impact.value}>
-                  <p className="text-2xl md:text-3xl font-semibold leading-tight text-[#3b6e96]">{impact.value}</p>
-                  <p className="mt-1 text-sm font-normal leading-snug text-[#040949]">{impact.label}</p>
+                  <div className="text-2xl md:text-3xl font-semibold leading-tight text-[#3b6e96]">
+                    {impact.value === 'Met' ? <Check role="img" aria-label="Met" strokeWidth={3} className="h-[30px] w-[30px] md:h-9 md:w-9" /> : impact.value}
+                  </div>
+                  <p className="mt-2 text-sm font-normal leading-snug text-[#040949]">{impact.label}</p>
                 </div>
               ))}
             </div>
           </div>
         </header>
 
-        <section className="mb-12 md:mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-6">The engine: Akido Recovery</h2>
-          <article className="bg-white rounded-xl overflow-hidden grid md:grid-cols-[3fr_2fr] mb-6">
+        <section className="mb-20 md:mb-28">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-8">The engine: Akido Recovery</h2>
+          <article className="bg-white rounded-xl overflow-hidden grid md:grid-cols-[3fr_2fr] mb-8">
             {renderImages(featured.images, 'aspect-[4/5] md:aspect-auto md:min-h-[520px]', true)}
-            <div className="p-5 md:p-8 self-center">{renderText(featured)}</div>
+            <div className="p-6 md:p-10 self-center">{renderText(featured)}</div>
           </article>
-          <article className="bg-white rounded-xl overflow-hidden mb-6">
+          <article className="bg-white rounded-xl overflow-hidden mb-8">
             <MetaAdPlacements onOpenImage={setSelectedImage} />
-            <div className="p-5 md:px-8 md:py-6 max-w-3xl">{renderText(metaCard)}</div>
+            <div className="p-6 md:p-8 max-w-3xl">{renderText(metaCard)}</div>
           </article>
           <article className="bg-white rounded-xl overflow-hidden grid md:grid-cols-2">
             {renderImages(fieldCardCase.images, 'aspect-[728/428]')}
-            <div className="p-5 md:p-8 self-center">{renderText(fieldCardCase)}</div>
+            <div className="p-6 md:p-10 self-center">{renderText(fieldCardCase)}</div>
           </article>
         </section>
 
         <section>
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">The playbook, reused</h2>
-          <p className="text-lg leading-relaxed text-[#040949]/75 mb-6">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-8">The playbook, reused</h2>
+          <p className="text-lg leading-relaxed text-[#040949]/75 mb-8">
             Once the engine worked, the same approach launched two new service lines.
           </p>
           {renderGrid(playbookCards)}
         </section>
 
-        <section className="mt-14 md:mt-16 text-center">
+        <section className="mt-20 md:mt-28 text-center">
           <p className="text-xl font-medium">Ready to build your growth engine?</p>
           <a
             href={CALENDLY_URL}
