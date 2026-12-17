@@ -42,7 +42,7 @@ const featured: CaseCard = {
 /** The Meta ads card shows its three ad placements through MetaAdPlacements, not images. */
 const metaCard: CaseCard = {
   title: 'Meta ads',
-  body: 'Static and video ads on Facebook and Instagram, testing two angles head to head: medication fear ("Suboxone sound scary?") vs. Medi-Cal coverage ("Is Suboxone covered if I have Medi-Cal?"), each with a matching landing page.',
+  body: 'Static and video ads on Facebook and Instagram, testing angles head to head: medication fear ("Suboxone sound scary?") vs. readiness to quit fentanyl, each with a matching landing page.',
   ai: 'Angles, scripts, and copy drafted and pressure-tested with AI; video ads produced with AI tools; pages built in Lovable.',
   images: [],
 };
@@ -97,7 +97,7 @@ const funnelSteps: FunnelStep[] = [
   {
     label: 'Ad',
     title: 'The ad meets them where they are',
-    copy: 'Static and video ads on Facebook and Instagram, testing medication fear vs. Medi-Cal coverage.',
+    copy: 'Static and video ads on Facebook and Instagram, testing medication fear vs. readiness to quit fentanyl.',
     ai: 'Angles, scripts, and copy drafted and pressure-tested with AI.',
     visual: 'ads',
   },
@@ -383,7 +383,7 @@ const AkidoCaseStudy = ({ variant = 'default' }: { variant?: 'default' | 'funnel
         </section>
 
         <section className="mt-14 md:mt-16 text-center">
-          <p className="text-xl font-medium">Happy to walk through any of this.</p>
+          <p className="text-xl font-medium">Ready to build your growth engine?</p>
           <a
             href={CALENDLY_URL}
             target="_blank"
