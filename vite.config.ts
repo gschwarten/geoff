@@ -12,6 +12,7 @@ interface RouteOGConfig {
   twitterCard?: string;
   twitterTitle?: string;
   twitterDescription?: string;
+  noIndex?: boolean;
 }
 
 function ogPages(routes: RouteOGConfig[]): Plugin {
@@ -54,6 +55,9 @@ function ogPages(routes: RouteOGConfig[]): Plugin {
 }
 
 function injectOGTags(html: string, route: RouteOGConfig): string {
+  if (route.noIndex) {
+    html = html.replace('</head>', '<meta name="robots" content="noindex, follow" />\n</head>');
+  }
   // Replace title
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${route.title}</title>`);
 
@@ -153,6 +157,13 @@ export default defineConfig(({ mode }) => ({
         title: "Geoff Schwarten | Marketing & Growth Leader",
         description: "Helping impact-oriented businesses find repeatable, scalable growth formulas.",
         url: "https://geoff.lovable.app/yc",
+      },
+      {
+        path: "/ai-work",
+        title: "Things I've built with AI | Geoff Schwarten",
+        description: "Growth work from 2026, mostly in healthcare. Each one pairs what shipped with how AI got it there.",
+        url: "https://geoff.lovable.app/ai-work",
+        noIndex: true,
       },
     ]),
   ].filter(Boolean),
