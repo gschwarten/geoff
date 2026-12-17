@@ -44,7 +44,7 @@ const Index = () => {
         </ScrollReveal>
       </div>
       <ScrollReveal>
-        <Work />
+        <Work showCaseStudy />
       </ScrollReveal>
       <ScrollReveal>
         <Play />

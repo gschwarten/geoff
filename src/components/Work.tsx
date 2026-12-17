@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import akidoRecovery from '@/assets/akido-suboxone.png';
 import wonderschoolDashboard from '@/assets/wonderschool-dashboard.png';
+import akidoCaseStudyImage from '@/assets/ai-work/recovery.png.asset.json';
 import { Badge } from '@/components/ui/badge';
 import { ExternalLink, X, Filter, ChevronDown, ChevronUp, HeartPulse } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -21,9 +22,11 @@ interface Project {
 interface WorkProps {
   variant?: 'default' | 'zipline';
   pinProjects?: string[];
+  /** Shows the Akido Labs case study card first. Home page only. */
+  showCaseStudy?: boolean;
 }
 
-const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects }) => {
+const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, showCaseStudy = false }) => {
   const isZipline = variant === 'zipline';
 
   const wonderschoolProject: Project = isZipline ? {
@@ -42,7 +45,16 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects }) => {
     isGif: false
   };
 
-  const projects: Project[] = [{
+  const akidoCaseStudy: Project = {
+    title: 'Akido Labs: Building an Addiction Treatment Growth Engine from Zero',
+    description: 'Paid acquisition for a Medi-Cal addiction treatment service in Southern California, then the same playbook ported to two new service lines.\n\nPaid search, Meta, print, and landing pages built in-house with AI.',
+    tags: ['0→1', 'Healthcare', 'Performance Marketing', 'Google Ads', 'Vibe Coding'],
+    imageUrl: akidoCaseStudyImage.url,
+    link: '/work/akido',
+    isGif: false
+  };
+
+  const projects: Project[] = [...(showCaseStudy ? [akidoCaseStudy] : []), {
     title: 'Launching a Substance Use Disorder Help Line',
     description: 'Built the digital patient acquisition engine from scratch for a fentanyl-focused treatment line within a regulated healthcare environment.\n\nVibe-coded the site, launched Google and Meta campaigns, and used intake and call data to track the full funnel, pinpoint drop-off, and prioritize fixes.\n\nContinually reduced cost per call while increasing volume, proving the model could sustainably acquire patients.',
     tags: ['0→1', 'Healthcare', 'Performance Marketing', 'Compliance', 'Google Ads', 'Conversion Rate Optimization', 'UX', 'Analytics', 'Growth Strategy', 'Funnel Analysis', 'Product Growth', 'Vibe Coding'],
