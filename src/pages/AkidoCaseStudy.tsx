@@ -38,13 +38,13 @@ const featured: CaseCard = {
 
 /** The Meta ads card shows its three ad placements through MetaAdPlacements, not images. */
 const metaCard: CaseCard = {
-  title: 'Testing into Message Angle and Format Fit',
+  title: 'Meta: Testing into Message Angle and Format Fit',
   body: 'Static and video ads on Facebook and Instagram, testing angles head to head: medication fear ("Suboxone sound scary?") vs. readiness to quit fentanyl, each with a matching landing page.',
   images: [],
 };
 
 const fieldCardCase: CaseCard = {
-  title: 'Utilizing Health Workers and NPs in the Field',
+  title: 'Printed Cards: Utilizing Health Workers and NPs in the Field',
   body: 'Cards handed out by community health workers and nurse practitioners in LA and Bakersfield, each region with its own phone line and QR code so every call traces back to where the card was handed out.',
   images: [{ src: fieldCard.url, alt: 'Akido Recovery LA field card with phone line and QR code', fit: 'contain', background: '#e7daf8' }],
 };
