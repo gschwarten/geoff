@@ -16,9 +16,10 @@ interface AboutProps {
   showSequencingLogo?: boolean;
   formula?: React.ReactNode;
   insertAfterOpener?: React.ReactNode;
+  homepageIntro?: boolean;
 }
 
-const About: React.FC<AboutProps> = ({ showWonderSchoolLogo = false, showThredUpLogo = false, showGileadLogo = false, showLovableLogo = false, showZiplineLogo = false, showYCLogo = false, showStandLogo = false, showSequencingLogo = false, formula, insertAfterOpener }) => {
+const About: React.FC<AboutProps> = ({ showWonderSchoolLogo = false, showThredUpLogo = false, showGileadLogo = false, showLovableLogo = false, showZiplineLogo = false, showYCLogo = false, showStandLogo = false, showSequencingLogo = false, formula, insertAfterOpener, homepageIntro = false }) => {
   const wonderSchoolContent = (
     <>
       <h2 className="text-2xl md:text-3xl font-bold mb-6 tracking-tight">Hello 👋 from Geoff.</h2>
@@ -132,6 +133,17 @@ const About: React.FC<AboutProps> = ({ showWonderSchoolLogo = false, showThredUp
     <>
       <p className="text-base font-medium text-gray-600 mb-2">Hello 👋 from Geoff.</p>
       <h2 className="text-2xl md:text-3xl font-bold mb-6 tracking-tight">Find your growth formula.</h2>
+      {homepageIntro ? (
+        <>
+          <p className="text-lg text-gray-600 mb-6">
+            I help mission-driven businesses turn experiments into a repeatable, scalable playbook. I bring a methodical, creative approach to finding the right channels and product opportunities, then scaling them up. My expertise spans performance marketing, lifecycle marketing, AEO/SEO, content strategy, branding, conversion optimization, and product growth: onboarding, activation, and experiments run alongside product and engineering. These days I use AI to compress timelines from weeks to days, enhancing outcomes, not just volume of output.
+          </p>
+          <p className="text-lg text-gray-600 mb-6">
+            I've gone deep in paid, lifecycle, and conversion, and I've led growth long enough to diagnose where to focus and elevate what works. I look for growth opportunities across the customer journey and track and move the metrics that matter along it: CPA, activation, retention, and LTV.
+          </p>
+        </>
+      ) : (
+        <>
       <p className="text-lg text-gray-600 mb-6">
         I help mission-driven businesses turn experiments into a repeatable, scalable playbook.
       </p>
@@ -143,6 +155,8 @@ const About: React.FC<AboutProps> = ({ showWonderSchoolLogo = false, showThredUp
       <p className="text-lg text-gray-600 mb-6">
         I'm a generalist with deep experience in key channels, and I've led teams long enough to know which tool is right for the job. I make sure the medium and the message resonate, convert, and move the metrics that matter: LTV, CPA, and ROAS.
       </p>
+        </>
+      )}
       <p className="text-lg text-gray-600 mb-6">
         When I'm not on this joyful quest, I'm guiding and modeling the right behaviors for my two energetic young boys, and embracing a love for the ocean as an aspiring waterman.
       </p>

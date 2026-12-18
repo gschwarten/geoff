@@ -40,7 +40,7 @@ const Index = () => {
       <Navbar />
       <div className="pt-24 pb-8"> {/* Added padding to top to accommodate navbar */}
         <ScrollReveal>
-          <About />
+          <About homepageIntro />
         </ScrollReveal>
       </div>
       <ScrollReveal>
