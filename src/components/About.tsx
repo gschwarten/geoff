@@ -136,7 +136,7 @@ const About: React.FC<AboutProps> = ({ showWonderSchoolLogo = false, showThredUp
       {homepageIntro ? (
         <>
           <p className="text-lg text-gray-600 mb-6">
-            I help mission-driven businesses turn experiments into a repeatable, scalable playbook. I bring a methodical, creative approach to finding the right channels and product opportunities, then scaling them up. My expertise spans performance marketing, lifecycle marketing, AEO/SEO, content strategy, branding, and conversion optimization. On the product side, I partner with product and engineering on onboarding, activation, and experimentation. These days I use AI to compress timelines from weeks to days, enhancing outcomes, not just volume of output.
+            I help mission-driven businesses turn experiments into a repeatable, scalable playbook. I bring a methodical, creative approach to finding the right channels and product opportunities, then scaling them up. My expertise spans performance marketing, lifecycle marketing, AEO/SEO, content strategy, branding, and conversion optimization. When appropriate, I also own product growth: building prototypes, onboarding, and activation flows, and running the experiments to learn what works. These days I use AI to compress timelines from weeks to days, enhancing outcomes, not just volume of output.
           </p>
           <p className="text-lg text-gray-600 mb-6">
             I've gone deep in paid, lifecycle, and conversion, and I've led growth long enough to diagnose where to focus and elevate what works. I look for growth opportunities across the customer journey and track and move the metrics that matter along it: CPA, activation, retention, and LTV.
