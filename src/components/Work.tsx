@@ -41,7 +41,7 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
   } : {
     title: 'Improving Engagement in a Childcare Marketplace',
     description: 'Led cross-functional growth across product, marketing, and engineering to increase parent engagement and tour conversion.\n\nBuilt and operationalized an experimentation system connecting paid acquisition, SEO, CRM, and marketplace flows.\n\nIncreased tour acceptance over 10x through email and SMS lifecycle optimization, signup friction reduction, and high-intent landing pages.',
-    tags: ['Product Growth', 'Growth Strategy', 'Performance Marketing', 'Conversion Rate Optimization', 'Lifecycle Marketing', 'SEO', 'Experimentation', 'Marketplace', 'CRM', 'E-commerce Growth/Product Management'],
+    tags: ['Product Growth', 'Growth Strategy', 'Performance Marketing', 'Conversion Rate Optimization', 'Lifecycle Marketing', 'SEO', 'Experimentation', 'Marketplace', 'CRM'],
     imageUrl: wonderschoolDashboard,
     link: 'https://www.wonderschool.com/',
     isGif: false
@@ -49,8 +49,8 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
 
   const projects: Project[] = [{
     title: 'Launching a Substance Use Disorder Help Line',
-    description: 'Built the digital patient acquisition engine from scratch for a fentanyl-focused treatment line within a regulated healthcare environment.\n\nVibe-coded the site, launched Google and Meta campaigns, and used intake and call data to track the full funnel, pinpoint drop-off, and prioritize fixes.\n\nContinually reduced cost per call while increasing volume, proving the model could sustainably acquire patients.',
-    tags: ['0→1', 'Healthcare', 'Performance Marketing', 'Compliance', 'Google Ads', 'Conversion Rate Optimization', 'UX', 'Analytics', 'Growth Strategy', 'Funnel Analysis', 'Product Growth', 'Vibe Coding'],
+    description: 'Built the digital patient acquisition engine from scratch for a fentanyl-focused treatment line within a regulated healthcare environment.\n\nBuilt and shipped the site and two service prototypes, launched Google and Meta campaigns, and used intake and call data to track the full funnel, pinpoint drop-off, and prioritize fixes.\n\nContinually reduced cost per call while increasing volume, proving the model could sustainably acquire patients.',
+    tags: ['0→1', 'Product Growth', 'Healthcare', 'Performance Marketing', 'Compliance', 'Google Ads', 'Conversion Rate Optimization', 'UX', 'Analytics', 'Growth Strategy', 'Funnel Analysis', 'Vibe Coding'],
     imageUrl: akidoRecovery,
     link: 'https://akidorecovery.com',
     caseStudyLink: linkToCaseStudy ? '/work/akido' : undefined,
@@ -58,13 +58,13 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
   }, {
     title: 'Scaling a Learning Business from Scratch',
     description: 'As the first marketing hire, I helped IDEO U grow from an idea into a thriving learning business with nearly 100K B2C and B2B customers. I built and optimized growth channels—paid search, paid social, SEO, lifecycle marketing, and CRO—while leading a team to scale efforts. Experimentation and data-driven insights were key to identifying and unlocking the repeatable growth formula.',
-    tags: ['0→1', 'Growth Strategy', 'Performance Marketing', 'SEO', 'Conversion Rate Optimization', 'Lifecycle Marketing', 'Demand Generation', 'E-commerce Growth/Product Management', 'Product Growth'],
+    tags: ['0→1', 'Growth Strategy', 'Performance Marketing', 'SEO', 'Conversion Rate Optimization', 'Lifecycle Marketing', 'Demand Generation', 'Product Growth'],
     imageUrl: '/lovable-uploads/IDEO_U.jpg',
     link: 'https://www.ideou.com/'
   }, {
     title: 'Ecommerce: Reinventing a Social Enterprise',
     description: 'As the first marketing hire for a fast-growing for-profit social enterprise, I built a team and led marketing initiatives, including a corporate rebranding, e-commerce website launch, email lifecycle marketing, paid search, SEO, social media, content marketing, partnerships, and PR. Grew business unit customer base 10x to over 200k customers in two years, attracting Series A investment.',
-    tags: ['0→1', 'Performance Marketing', 'Marketing Strategy', 'Branding', 'Paid Search', 'Lifecycle Marketing', 'SEO', 'PR', 'Event Marketing', 'Partnerships', 'E-commerce Growth/Product Management', 'Product Growth'],
+    tags: ['0→1', 'Performance Marketing', 'Marketing Strategy', 'Branding', 'Paid Search', 'Lifecycle Marketing', 'SEO', 'PR', 'Event Marketing', 'Partnerships', 'Product Growth'],
     imageUrl: '/lovable-uploads/better-world-books-screeshot2.jpg',
     link: 'http://www.betterworldbooks.com'
 }, wonderschoolProject, {
@@ -89,7 +89,7 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
   }, {
     title: 'Removing Barriers to Healthy Meal Access for Seniors',
     description: 'I worked with Healthrageous to identify and eliminate conversion friction in the sign-up process for healthy meal programs targeting seniors. By analyzing drop-off points in the user journey, I uncovered key insights that led to improved messaging, streamlined onboarding, and a smoother experience for older adults, ultimately increasing engagement and access.',
-    tags: ['Conversion Rate Optimization', 'UX', 'Analytics', 'Growth Strategy', 'Data Analysis', 'Health', 'Health Tech', 'Healthplan Member Marketing', 'Direct Mail', 'Product Growth'],
+    tags: ['Product Growth', 'Conversion Rate Optimization', 'UX', 'Analytics', 'Growth Strategy', 'Data Analysis', 'Health', 'Health Tech', 'Healthplan Member Marketing', 'Direct Mail'],
     imageUrl: '/lovable-uploads/healthrageous.png',
     link: 'https://madeeasymeals.com/',
     isGif: false
