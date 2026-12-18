@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import akidoRecovery from '@/assets/akido-suboxone.png';
 import wonderschoolDashboard from '@/assets/wonderschool-dashboard.png';
@@ -135,6 +135,30 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
     }
   }, [selectedTags]);
 
+  const gridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || !linkToCaseStudy) return;
+    const blocks = Array.from(grid.querySelectorAll<HTMLElement>('[data-work-skills]'));
+    const alignSkills = () => {
+      const desktop = window.matchMedia('(min-width: 768px)').matches;
+      const rows = new Map<number, HTMLElement[]>();
+      blocks.forEach(block => {
+        const top = block.parentElement!.parentElement!.parentElement!.offsetTop;
+        rows.set(top, [...(rows.get(top) || []), block]);
+      });
+      rows.forEach(row => {
+        const height = Math.max(...row.map(block => block.firstElementChild!.getBoundingClientRect().height)) + 20;
+        row.forEach(block => { block.style.minHeight = desktop ? `${height}px` : ''; });
+      });
+    };
+    const observer = new ResizeObserver(alignSkills);
+    observer.observe(grid);
+    blocks.forEach(block => observer.observe(block.firstElementChild!));
+    alignSkills();
+    return () => observer.disconnect();
+  }, [filteredProjects, linkToCaseStudy]);
+
   const handleTagClick = (tag: string) => {
     if (selectedTags.includes(tag)) {
       setSelectedTags(selectedTags.filter(t => t !== tag));
@@ -184,10 +208,10 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
           </CollapsibleContent>
         </Collapsible>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {filteredProjects.length > 0 ? filteredProjects.map((project, index) => <Card key={index} className={`overflow-hidden transition-all hover:shadow-lg ${project.fullWidth ? 'md:col-span-2' : ''}`}>
-                <div className={`${project.fullWidth ? 'flex flex-col md:flex-row' : ''}`}>
-                  <div className={`${project.fullWidth ? 'md:w-1/2' : ''} aspect-video relative overflow-hidden`}>
+        <div ref={gridRef} className="grid md:grid-cols-2 gap-8">
+          {filteredProjects.length > 0 ? filteredProjects.map((project, index) => <Card key={index} className={`${linkToCaseStudy ? 'h-full flex flex-col' : ''} overflow-hidden transition-all hover:shadow-lg ${project.fullWidth ? 'md:col-span-2' : ''}`}>
+                <div className={`${linkToCaseStudy ? 'flex-1 flex flex-col' : ''} ${project.fullWidth ? 'flex flex-col md:flex-row' : ''}`}>
+                  <div className={`${project.fullWidth ? 'md:w-1/2' : ''} ${linkToCaseStudy ? 'shrink-0' : ''} aspect-video relative overflow-hidden`}>
                     {project.imageUrl ? (project.caseStudyLink ? <Link to={project.caseStudyLink} className="absolute inset-0 block" aria-label={`Read the case study: ${project.title}`}>
                         <img src={project.imageUrl} alt={project.title} className="w-full h-full object-cover" />
                       </Link> : <div className="absolute inset-0">
@@ -210,7 +234,7 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
                       </Tooltip>
                     </TooltipProvider>}
                   </div>
-                  <CardContent className={`p-6 ${linkToCaseStudy ? 'pb-8' : ''} ${project.fullWidth ? 'md:w-1/2 flex flex-col justify-center' : ''}`}>
+                  <CardContent className={`p-6 ${linkToCaseStudy ? 'pb-8 flex-1 flex flex-col' : ''} ${project.fullWidth ? 'md:w-1/2 flex flex-col justify-center' : ''}`}>
                     <div className="flex items-start justify-between">
                       <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
                       {project.fullWidth && <a href={project.link} className="ml-3 mt-1 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-colors" aria-label={`View ${project.title}`}>
@@ -218,13 +242,15 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
                       </a>}
                     </div>
                     <p className="text-gray-600 whitespace-pre-line">{project.description}</p>
-                    {project.caseStudyLink && <Link to={project.caseStudyLink} className="mt-4 inline-flex items-center gap-1.5 font-medium text-[#040949] hover:underline">Read case study <ArrowRight className="h-4 w-4" /></Link>}
-                    <div className="mt-2 border-t border-[#040949]/10 pt-3">
-                      <p className="text-xs font-semibold uppercase tracking-widest text-[#040949]/55 mb-2">Skills used</p>
+                    {project.caseStudyLink && <Link to={project.caseStudyLink} className="mt-4 self-start inline-flex items-center gap-1.5 font-medium text-[#040949] hover:underline">Read case study <ArrowRight className="h-4 w-4" /></Link>}
+                    <div data-work-skills className={linkToCaseStudy ? 'pt-2 md:pt-5 mt-auto' : 'mt-2'}>
+                      <div className="border-t border-[#040949]/10 pt-3">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-[#040949]/55 mb-2">Skills &amp; expertise</p>
                       <div className="flex flex-wrap gap-2">
                         {project.tags.map((tag, tagIndex) => <Badge key={tagIndex} variant={selectedTags.includes(tag) ? "default" : "secondary"} className="cursor-pointer" onClick={() => handleTagClick(tag)}>
                             {tag}
                           </Badge>)}
+                      </div>
                       </div>
                     </div>
                   </CardContent>
