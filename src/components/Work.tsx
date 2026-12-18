@@ -41,7 +41,7 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
   } : {
     title: 'Improving Engagement in a Childcare Marketplace',
     description: 'Led cross-functional growth across product, marketing, and engineering to increase parent engagement and tour conversion.\n\nBuilt and operationalized an experimentation system connecting paid acquisition, SEO, CRM, and marketplace flows.\n\nIncreased tour acceptance over 10x through email and SMS lifecycle optimization, signup friction reduction, and high-intent landing pages.',
-    tags: ['Product Growth', 'Growth Strategy', 'Conversion Rate Optimization', 'Lifecycle Marketing', 'SEO', 'Experimentation', 'Marketplace', 'CRM', 'E-commerce Growth/Product Management'],
+    tags: ['Product Growth', 'Growth Strategy', 'Performance Marketing', 'Conversion Rate Optimization', 'Lifecycle Marketing', 'SEO', 'Experimentation', 'Marketplace', 'CRM', 'E-commerce Growth/Product Management'],
     imageUrl: wonderschoolDashboard,
     link: 'https://www.wonderschool.com/',
     isGif: false
@@ -64,7 +64,7 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
   }, {
     title: 'Ecommerce: Reinventing a Social Enterprise',
     description: 'As the first marketing hire for a fast-growing for-profit social enterprise, I built a team and led marketing initiatives, including a corporate rebranding, e-commerce website launch, email lifecycle marketing, paid search, SEO, social media, content marketing, partnerships, and PR. Grew business unit customer base 10x to over 200k customers in two years, attracting Series A investment.',
-    tags: ['0→1', 'Marketing Strategy', 'Branding', 'Paid Search', 'Lifecycle Marketing', 'SEO', 'PR', 'Event Marketing', 'Partnerships', 'E-commerce Growth/Product Management', 'Product Growth'],
+    tags: ['0→1', 'Performance Marketing', 'Marketing Strategy', 'Branding', 'Paid Search', 'Lifecycle Marketing', 'SEO', 'PR', 'Event Marketing', 'Partnerships', 'E-commerce Growth/Product Management', 'Product Growth'],
     imageUrl: '/lovable-uploads/better-world-books-screeshot2.jpg',
     link: 'http://www.betterworldbooks.com'
 }, wonderschoolProject, {
@@ -77,7 +77,7 @@ const Work: React.FC<WorkProps> = ({ variant = 'default', pinProjects, linkToCas
   }, {
     title: 'Customer Acquisition for In-Person + Mobile Personal Training',
     description: 'Led customer acquisition and growth efforts for a two-sided marketplace that made personal training more affordable and accessible by combining in-person sessions with app-assigned workouts. Helped 5x the customer base through new channel expansion, paid search, event marketing, and strategic partnerships.',
-    tags: ['0→1', 'Customer Acquisition', 'Growth Marketing', 'Two-Sided Marketplace', 'Paid Search', 'Event Marketing', 'Partnerships', 'Health', 'Fitness Tech', 'Product Growth'],
+    tags: ['0→1', 'Performance Marketing', 'Customer Acquisition', 'Growth Marketing', 'Two-Sided Marketplace', 'Paid Search', 'Event Marketing', 'Partnerships', 'Health', 'Fitness Tech', 'Product Growth'],
     imageUrl: '/lovable-uploads/gain-trainer.jpg',
     link: '#'
   }, {
